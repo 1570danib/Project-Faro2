@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela Barranco - Proyectos IV</title>
+    <link rel="stylesheet" href="assignments/css/style.css">
+    <style>
+      /* Pestañas internas del proyecto final */
+      .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0; }
+      .tab-btn { background: #caf0f8; border: 1px solid #0096c7; color: #023e8a; padding: 8px 14px; border-radius: 5px; cursor: pointer; }
+      .tab-btn.active { background: #0096c7; color: #fff; }
+      .tab-content { display: none; }
+      .tab-content.active { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="navbar-inner">
+        <a href="index.html">Inicio</a>
+        <a href="assignments.html">Tareas semanales</a>
+        <a href="final-project.html">Proyecto final</a>
+        <a href="about.html">Yo merengues</a>
+      </div>
+    </div>
+
+    <div class="hero-section">
+      <div class="hero-container">
+        <div class="hero-text text-center">
+          <h1>Proyecto Final</h1>
+          <p>Wooffi: Calidad de vida para tu compañero de vida</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="week-layout">
+      <aside class="week-sidebar">
+        <nav class="week-sidebar-menu">
+          <a href="#" onclick="showProjectSection('semanas')" class="week-link active">Insights de las semanas</a>
+          <a href="#" onclick="showProjectSection('entrevistas')" class="week-link">Entrevistas</a>
+          <a href="#" onclick="showProjectSection('resumen')" class="week-link">Resumen y equipo</a>
+          <a href="#" onclick="showProjectSection('mercado')" class="week-link">Oportunidad y mercado</a>
+          <a href="#" onclick="showProjectSection('producto')" class="week-link">Producto</a>
+          <a href="#" onclick="showProjectSection('negocio')" class="week-link">Negocio y finanzas</a>
+          <a href="#" onclick="showProjectSection('validacion')" class="week-link">Validación y lanzamiento</a>
+          <a href="#" onclick="showProjectSection('cierre')" class="week-link">Uso de IA y cierre</a>
+          <a href="#" onclick="showProjectSection('files')" class="week-link">Files y anexos</a>
+
+        </nav>
+      </aside>
+
+      <div class="week-main-content">
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 1 · PROJECT OVERVIEW
+        ════════════════════════════════════════════════════════ -->
+        <section id="semanas" class="week-section active">
+          <h2>Insights de las semanas</h2>
+
+          <!-- Semana 2 -->
+          <h2>Búsqueda de la idea</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Buscar oportunidades</h4>
+              <p>De 4 oportunidades pet-tech evaluadas, la obesidad canina ganó por tener el mercado más grande (+1M hogares en LATAM) y el mecanismo más viable de construir en 6 meses.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Insights</h4>
+              <p>Se eligió el insight de control de alimentación sobre el de ansiedad por separación: hardware maduro frente a IA de audio sin datos de entrenamiento, y un espacio de mercado más vacío.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Verificación con fuentes</h4>
+              <p>La prevalencia de sobrepeso (35–42%) y la insuficiencia de los comederos actuales quedaron verificadas; la disposición a pagar por suscripción quedó como hipótesis pendiente.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Pain-Gain Map</h4>
+              <p>El cruce más fuerte fue "sobrealimentación no detectada" por "certeza de la porción correcta": ninguna solución actual lo cubre.</p>
+            </div>
+          </div>
+
+          <!--Tercera semana-->
+            <h2>Propiedad intelectual, marca y vigilancia tecnológica</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Generación de nombres</h4>
+              <p>De 12 nombres en 4 categorías se llegó a 3 finalistas; Wooffi resultó el de menor riesgo de coincidencia registral en el IMPI.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Freedom to Operate</h4>
+              <p>De cerca de 80 patentes revisadas en SIGA, LATIPAT y Lens.org, las dos más cercanas al mecanismo se descartaron como "fuera": riesgo FTO medio, sin conflicto directo.</p>
+            </div>
+          </div>
+
+          <!--Cuarta semana-->
+          <h2>Mercado, valor y propuesta de valor</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Entrevistas</h4>
+              <p>El hallazgo más accionable fue una familia resolviendo una prescripción veterinaria exacta con báscula de cocina, no con apps.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Segmento de mercado</h4>
+              <p>La variable esencial del problema es el número de cuidadores que alimentan al perro (2 o más), no la edad del comprador.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Pirámide de Bain</h4>
+              <p>Se completaron 10 valores: 7 funcionales, 2 emocionales y 1 life-changing centrado en dar esperanza de prevenir enfermedades como la displasia de cadera.</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Marco IDEO</h4>
+              <p>Nadie automatiza hoy el cumplimiento de una prescripción veterinaria exacta entre varios cuidadores; la ventaja real está en el algoritmo, no en el hardware.</p>
+            </div>
+          </div>
+
+          <!--Quinta semana-->
+          <h2>PDS y Arquitectura del Sistema</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+          <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+            <h4 style="margin-top:0;">Product Design Specification</h4>
+            <p>El first-iteration product exige el ciclo completo dispensar, pesar, recalcular y registrar, coordinación entre 2 o más cuidadores, y configuración sin ayuda técnica.</p>
+          </div>
+          <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+            <h4 style="margin-top:0;">Arquitectura del sistema</h4>
+            <p>Se eligió una arquitectura híbrida Edge + Cloud: el dispensado vive en el dispositivo y funciona sin internet; el cálculo de dieta vive en la nube.</p>
+          </div>
+        </div>
+
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 2 · Entrevistas
+        ════════════════════════════════════════════════════════ -->
+        <!--SECCIÓN 2: ENTREVISTAS-->
+        <section id="entrevistas" class="week-section">
+            <h2>Entrevistas: Dueños con perros con obesidad</h2>
+
+            <p>Se le realizaron las preguntas a 3 dueños de perros que sufren obesidad. Los resultados y transcripciones se encuentran a continuación.</p>
+
+            <h3 style="color: var(--primary-dark, #0895b1); border-bottom: 2px solid #ade8f4; padding-bottom: 8px; margin-top: 40px;">Transcripciones de las entrevistas</h3>
+
+            <h4>Primera entrevista</h4>
+            <!--Imagen: foto/captura entrevista 1-->
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="assignments/weeks/w04/img_w04/01.jpeg" alt="Primera entrevista" style="width: 100%; max-width: 500px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+            </div>
+            <!--Fin imagen-->
+
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                <tr><th>Pregunta</th><th>Respuesta</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>1. Cuéntame cómo es un día normal de tu perro, desde que alguien lo alimenta por primera vez hasta la noche — ¿quién hace qué?</td>
+                    <td>Somos tres personas en casa. Realmente solo comen una vez al día, a las 5:00 p. m., pero su porción suele ser bastante generosa. Llevan una dieta BARF, es decir, les damos vegetales crudos (como calabaza o zanahoria), carbohidratos (arroz o avena) y proteína (huevo o pollo hervido). Una persona se encarga de cocinar el huevo o el pollo, y otra se encarga de darles de comer a todos nuestros perros en general, incluyendo a la perrita de este caso. Si alguno no puede, otra persona toma su lugar. En ese momento también se les cambia el agua.</td>
+                </tr>
+                <tr>
+                    <td>2. ¿Cuándo fue la última vez que te enteraste de que tu perro había subido de peso o que algo no andaba bien con su alimentación? ¿Qué hiciste en ese momento?</td>
+                    <td>Es cruza de dos razas muy distintas: la mamá es husky y el papá es pug. Por eso no tenemos un parámetro claro de cuál es su peso ideal o si está excedida. Sin embargo, nos damos cuenta de que tiene sobrepeso por su grasa corporal y por cómo se ve visualmente. Además, cargarla cuesta bastante trabajo y suele lastimar la espalda o los brazos a quien lo hace.</td>
+                </tr>
+                <tr>
+                    <td>3. ¿Con qué frecuencia hablas con tu papá o mamá sobre cómo está comiendo el perro? Cuéntame de la última vez que pasó. ¿Cómo calculas las porciones de alimento que le das a tu perrito?</td>
+                    <td>La frecuencia con la que hablamos de cómo están comiendo es casi nula, porque sabemos que comen bien. Al principio, cuando empezamos a tener más perros (son 4), hablábamos para buscar opciones económicas y nutritivas. Les variamos los vegetales (zanahoria, calabaza, chayote, papa, brócoli), las proteínas y los carbohidratos.<br><br>Para las porciones, tomando como referencia un plato o contenedor de un litro, calculamos aproximadamente un cuarto de litro. Sin embargo, tratamos de darle un poco más de lo habitual porque come bastante y compite por la comida con otro perro. Para equilibrarlo, le agregamos una proporción mayor de vegetales.</td>
+                </tr>
+                <tr>
+                    <td>4. ¿Qué es lo más difícil de coordinar la comida del perro entre las distintas personas que lo cuidan?</td>
+                    <td>Realmente no es nada difícil. Ya tenemos muy bien coordinada la hora exacta de alimentarlos (las 5:00 p. m.) y lo que van a comer. Almacenamos su comida en el refrigerador en contenedores especiales únicamente para ellos, separando los carbohidratos, la proteína y los vegetales. Las croquetas también las tenemos aparte. Como ya tenemos todo asimilado, la rutina fluye bien.</td>
+                </tr>
+                <tr>
+                    <td>5. ¿Has intentado alguna vez llevar algún control de cuánto come el perro (una app, anotarlo, preguntar seguido)? ¿Qué pasó, lo siguieron usando o lo dejaron? ¿Has llevado a tu perrito al veterinario por el tema de su peso, en caso de ser así, qué les recomendó que hicieran para bajarlo de peso?</td>
+                    <td>No llevamos un control formal porque no tenemos un indicador exacto de cuál debería ser su peso ideal al ser una cruza de razas. Sin embargo, a simple vista sí está bastante subida de peso.<br><br>Anteriormente, hace unos meses, salíamos a pasear e hicimos que la mayoría de nuestros perros bajaran de peso. Actualmente no hemos podido organizarnos para salir a pasear, pero tratamos de que bajen su energía con juegos, interacciones, abrazos o simplemente hablando con ellos.</td>
+                </tr>
+                <tr>
+                    <td>6. La última vez que el veterinario les dijo algo sobre el peso o la salud del perro, ¿qué hicieron después?</td>
+                    <td>La última vez que la llevamos a registrar su peso, pesaba 3.9 kg (o 3.900 kg). Sin embargo, ese registro fue hace aproximadamente un año y desde entonces no la hemos vuelto a pesar ni le hemos dado seguimiento formal al tema.</td>
+                </tr>
+                <tr>
+                    <td>7. ¿Cuánto gastas hoy al mes en cosas relacionadas con la alimentación o salud de tu perro (croquetas especiales, consultas, lo que sea)? ¿Y cuánto tiempo le dedicas a estar al pendiente de eso?</td>
+                    <td>Gastamos un aproximado de $1,500 MXN. Como preparamos y almacenamos la comida para que rinda entre una semana y una semana y media, el costo llega a variar un poco dependiendo del precio actual del pollo, huevo, vegetales y carbohidratos en el mercado, pero en promedio es esa cantidad.</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <h4>Segunda entrevista</h4>
+            <!--Imagen: foto/captura entrevista 2-->
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="assignments/weeks/w04/img_w04/02.jpeg" alt="Segunda entrevista" style="width: 100%; max-width: 500px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+            </div>
+            <!--Fin imagen-->
+
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                <tr><th>Pregunta</th><th>Respuesta Corregida</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>1. Cuéntame cómo es un día normal de tu perro, desde que alguien lo alimenta por primera vez hasta la noche — ¿quién hace qué?</td>
+                    <td>Nuestros tres cachorros suelen dormir juntos cerca de nuestra puerta. Se despiertan cuando nos escuchan entrar a la cocina y nos reciben con mucha alegría. Pasan el día en la casa y a veces duermen durante la tarde.<br><br>Solo se les alimenta una vez al día, por las noches, dándoles una porción proporcional a su tamaño y al nivel de actividad que realizaron durante la jornada para que aguanten bien todo el día.</td>
+                </tr>
+                <tr>
+                    <td>2. ¿Cuándo fue la última vez que te enteraste de que tu perro había subido de peso o que algo no andaba bien con su alimentación? ¿Qué hiciste en ese momento?</td>
+                    <td>Por lo general nuestros perros están saludables, pero notamos sobrepeso en una de ellas (Norina) porque el doctor nos lo dijo y visualmente era evidente. En su momento compramos un alimento especializado para el manejo de peso y cuidamos su alimentación durante unos 4 meses. Le mantuvimos su comida una vez por la noche, pero con porciones y croquetas más controladas, con lo que logró bajar de peso.<br><br>Sin embargo, al ser un producto casi al doble de costo que un alimento convencional, tuvimos que regresar al alimento normal pero sirviéndole una cantidad menor.</td>
+                </tr>
+                <tr>
+                    <td>3. ¿Con qué frecuencia hablas con tu papá o mamá sobre cómo está comiendo el perro? Cuéntame de la última vez que pasó. ¿Cómo calculas las porciones de alimento que le das a tu perrito?</td>
+                    <td>Estamos muy al pendiente de cómo se alimentan y de si tienen apetito o no. Si vemos que no quieren comer, los motivamos poniéndoles en el fondo del plato algo de comida humana (sopa o caldo) para cambiar el sabor. Incluso recientemente en la veterinaria nos ofrecieron un sazonador en polvo para croquetas.<br><br>Calculamos las porciones según sus períodos y nivel de actividad: si hicieron mucho ejercicio o estuvieron muy activos, les servimos un poco más. Cuando entran en períodos de reproducción (como el macho), tienden a comer menos.</td>
+                </tr>
+                <tr>
+                    <td>4. ¿Qué es lo más difícil de coordinar la comida del perro entre las distintas personas que lo cuidan?</td>
+                    <td>(Para esta pregunta, la respuesta se conecta directamente con la atención al horario y el apetito que gestionan en casa):<br><br>Procuramos darles de comer siempre dentro del mismo horario. Sin embargo, si los vemos hambrientos o inquietos antes de tiempo, nos coordinamos para adelantarles un poco la comida. Lo importante para nosotros es estar al pendiente de que coman bien y que nunca falte el alimento en casa.</td>
+                </tr>
+                <tr>
+                    <td>5. ¿Has intentado alguna vez llevar algún control de cuánto come el perro (una app, anotarlo, preguntar seguido)? ¿Qué pasó, lo siguieron usando o lo dejaron? ¿Has llevado a tu perrito al veterinario por el tema de su peso, en caso de ser así, qué les recomendó que hicieran para bajarlo de peso?</td>
+                    <td>No llevamos ningún registro formal de su alimentación (ni en apps ni en notas). Todo el control lo basamos en la observación permanente y diaria de los perros.<br><br>Sobre el veterinario, cuando lo consultamos por el peso de Norina, nos recomendó cambiar a un alimento especial para control de peso.</td>
+                </tr>
+                <tr>
+                    <td>6. La última vez que el veterinario les dijo algo sobre el peso o la salud del perro, ¿qué hicieron después?</td>
+                    <td>Una vez que el veterinario nos confirmó el sobrepeso, le cambiamos la dieta a un alimento para perros con obesidad. No obstante, como era un producto mucho más caro y difícil de conseguir, con el tiempo se lo eliminamos y volvimos al alimento convencional, ajustando la cantidad a una porción menor.</td>
+                </tr>
+                <tr>
+                    <td>7. ¿Cuánto gastas hoy al mes en cosas relacionadas con la alimentación o salud de tu perro (croquetas especiales, consultas, lo que sea)? ¿Y cuánto tiempo le dedicas a estar al pendiente de eso?</td>
+                    <td>Un bulto de alimento rinde aproximadamente 3 semanas y nos cuesta $1,200 MXN. Adicionalmente, de vez en cuando gastamos en comprarles premios, como huesos u otros detalles.<br><br>En cuanto al tiempo, le dedicamos atención constante todos los días para revisar sus horarios, observar su apetito y asegurarnos de que estén bien alimentados.</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <h4>Tercera entrevista</h4>
+            <!--Imagen: foto/captura entrevista 3-->
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="assignments/weeks/w04/img_w04/03.jpeg" alt="Tercera entrevista" style="width: 100%; max-width: 500px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+            </div>
+            <!--Fin imagen-->
+
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                <tr><th>Pregunta</th><th>Respuesta Corregida</th></tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>1. Cuéntame cómo es un día normal de tu perro, desde que alguien lo alimenta por primera vez hasta la noche — ¿quién hace qué?</td>
+                    <td>Hobi (una Akita Americano de 8 años) se despierta temprano cuando yo o mis papás nos levantamos. Le dan de comer en la mañana, cerca de las 8:00 a. m. Casi siempre le sirven las chicas que nos ayudan en la casa, mi hermana, mi mamá o yo, dependiendo de quién se acuerde primero.<br><br>Pasa el día en la casa y caminando por el jardín (tenemos un terreno amplio). Aunque ya no sale tanto a la calle por su edad y sobrepeso, dentro de casa sí se mantiene en constante movimiento. Por la noche, cuando es hora de cenar, quien esté disponible la despierta, pesa la porción exacta y le sirve.</td>
+                </tr>
+                <tr>
+                    <td>2. ¿Cuándo fue la última vez que te enteraste de que tu perro había subido de peso o que algo no andaba bien con su alimentación? ¿Qué hiciste en ese momento?</td>
+                    <td>Hace como un mes nos dimos cuenta al llevarla al veterinario porque lloraba/aullaba con facilidad, como si la hubieran pisado. Ya sabíamos que tenía algo de sobrepeso por sus visitas al baño, pero en esta revisión nos diagnosticaron que desarrolló displasia de cadera (común en razas grandes). Por su edad y peso, una cirugía no era opción segura.<br><br><strong>¿Qué hicimos?:</strong> Le dieron medicamentos para desinflamar la zona. Además, el veterinario nos ordenó ser muy estrictos con la dieta: le cambiamos la marca de croquetas y ahora le medimos la porción exacta con báscula (175 gramos por servida). Se le eliminó por completo la comida humana, pan y frutas que antes se le caían al piso o le daban.</td>
+                </tr>
+                <tr>
+                    <td>3. ¿Con qué frecuencia hablas con tu papá o mamá sobre cómo está comiendo el perro? Cuéntame de la última vez que pasó. ¿Cómo calculas las porciones de alimento que le das a tu perrito?</td>
+                    <td>Hablamos del tema principalmente cuando vamos al veterinario y nos da un diagnóstico. En el día a día solo nos preguntamos de forma rápida si ya comió.<br><br><strong>Cálculo de porciones:</strong> Usamos una báscula para medir exactos 175 gramos de croquetas para la mañana y otros 175 gramos para la noche. Además, cambiamos la dinámica: antes se le dejaba el plato lleno todo el día; ahora, si no se acaba las croquetas en el momento, se le retira el plato para que no coma de más ni se las gane el otro perro.</td>
+                </tr>
+                <tr>
+                    <td>4. ¿Qué es lo más difícil de coordinar la comida del perro entre las distintas personas que lo cuidan?</td>
+                    <td>Al principio era casi imposible coordinarnos. Pasaba muy seguido que nadie preguntaba si alguien ya le había dado de comer, así que terminaban alimentándola dos veces. Además, como el otro perrito es más mañoso, a veces ella se comía las croquetas del otro perro o se tropezaban las rutinas.<br><br>Lo superamos al volvernos más conscientes: coordinamos bien quién le da, confirmamos si ya desayunó o cenó, y le retiramos el plato al otro perro para que Hobi no le robe alimento.</td>
+                </tr>
+                <tr>
+                    <td>5. ¿Has intentado alguna vez llevar algún control de cuánto come el perro (una app, anotarlo, preguntar seguido)? ¿Qué pasó, lo siguieron usando o lo dejaron? ¿Has llevado a tu perrito al veterinario por el tema de su peso, en caso de ser así, qué les recomendó que hicieran para bajarlo de peso?</td>
+                    <td>No hemos usado apps ni registros escritos, solo la comunicación verbal en casa y el control estricto con la báscula al servirle.<br><br>Sí la llevamos al veterinario debido a la displasia de cadera y al peso. Nos recomendó de manera urgente: bajar la porción a 175 g exactos por comida, eliminar los premios/comida de mesa, cambiar a croquetas de control de peso, retirarle el plato si no come en el momento y sacarla a paseos cortos de 15 minutos (sin forzarla si se cansa).</td>
+                </tr>
+                <tr>
+                    <td>6. La última vez que el veterinario les dijo algo sobre el peso o la salud del perro, ¿qué hicieron después?</td>
+                    <td>Aplicamos al pie de la letra las indicaciones: compramos el nuevo alimento, empezamos a pesar cada porción en báscula, pusimos horarios para retirarle el plato si no se acaba la comida y evitamos que entre al área donde come el otro perro. También empezamos a sacarla al jardín o a paseos muy breves de 15 minutos para activarla de a poco sin lastimar sus caderas.</td>
+                </tr>
+                <tr>
+                    <td>7. ¿Cuánto gastas hoy al mes en cosas relacionadas con la alimentación o salud de tu perro (croquetas especiales, consultas, lo que sea)? ¿Y cuánto tiempo le dedicas a estar al pendiente de eso?</td>
+                    <td>Mi hermana y mis papás se encargan de las compras, pero calculo que compramos un costal de croquetas de aproximadamente 10.8 kg (24 lbs) cada 2 semanas para los dos perros. Adicionalmente, se gastan alrededor de $300 MXN o un poco más cuando requiere refuerzo de medicamentos para la desinflamación articular.<br><br><strong>Tiempo dedicado:</strong> No toma mucho tiempo servirle, pero sí exige atención constante para verificar si alguien ya le dio de comer y para pesar las porciones en cada comida.</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <!--SECCIÓN: ENTREVISTAS-->
+            <h2>Entrevistas en la Recta</h2>
+            <p>En esta sección presento las transcripciones de 12 registros de entrevista que realicé a dueños de perritos de distintas edades y razas (desde una niña de unos 12 años hasta una señora de la tercera edad con 6 perros) sobre el comedero automático para mascotas, los perritos aquí entrevistados no necesariamente tienen problemas de obesidad. Al final incluyo los insights que obtuve de cada persona.</p>
+
+            <h3 style="color: var(--primary-dark, #0895b1); border-bottom: 2px solid #ade8f4; padding-bottom: 8px; margin-top: 40px;">Transcripciones de las entrevistas</h3>
+
+            <h4>Primera entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 1-->
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Nota de la entrevistadora</td><td>Chica, joven, con perrito, no me sé la raza, pero era un perrito grande, mediano, tipo labrador. Este, lo que no se grabó de la entrevista que me dijo fue que no, nunca ha tenido algún comedero electrónico. ¿Por qué no tiene 1? Porque, pues, la verdad, desconoce un poco del tema. Y y también porque como que le da miedo justo toda esta cuestión de las porciones.<br><br>También otra cosa importante que me comentó fue que ella nada más agarra y es como a libre demanda. O sea, el perrito tiene la comida todo el tiempo. Es que estaría muy bien que ella pudiera programar los horarios.</td></tr>
+                <tr><td>Pendiente: pregunta no registrada (la transcripción continúa a mitad de una respuesta)</td><td>Pero, o por ejemplo, también si tiene que estar conectado todo el día, como que vaya a jalar mucha energía, eso creo que es mi mayor preocupación.</td></tr>
+                <tr><td>Ok, va. ¿Cuánto inviertes más o menos al mes en tu perrito?</td><td>Bueno, perrito. Este, ¿al mes?<br><br>No, yo solamente le invierto lo de las croquetas. Entonces, la verdad, no sé cuánto cuestan sus croquetas ahorita, pero creo que que solamente en eso. Ya de lo demás ya tiene.</td></tr>
+                <tr><td>Va. ¿Y podrías describir qué tendría el comedor automático perfecto, por favor?</td><td>Yo creo que eso de que puedas escoger los horarios en los que suelta la comida. Tal vez también, incluso, como un área que no solamente sea de comer, sino, por ejemplo, mi perrita lo que hace es que come croquetas y de repente, pum, una se les cae, ¿no? O toma agua y, pues, salpica alrededor. O sea, como que haya una safety zone. Ok.<br><br>Como donde pueda caer la comida, tal vez, donde pueda caer el agüita, todo eso. Y que, este, pues creo que eso principalmente, y bueno, tal vez lo de la luz, como que sea recargable o de baterías, pero que sea eficiente. Ok,</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Segunda entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 2-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Nota de la entrevistadora</td><td>Perrito Schnauzer, bueno, chiquito del que tenía mi in, tipo Romy. Este, la que entrevisté fue una niña de alrededor unos 12 años, porque el perrito es de ella, entonces ella es la que me contestó la entrevista. Eso es todo.</td></tr>
+                <tr><td>¿Alguna vez has tenido un comedero para mascotas automático?</td><td>No. ¿No? No. Es que por Ajá, no 7.</td></tr>
+                <tr><td>Es más es más de ella, entonces Ok. Sí. ¿Ok? Acuerdas si te hago la entrevista? Gracias.</td><td>—</td></tr>
+                <tr><td>Este, ¿por qué nunca han tenido un comedero automático?</td><td>Porque, no, no está ocurrida.</td></tr>
+                <tr><td>Si tuvieran que elegir solo una función de un comedero automático, ¿cuál sería la más importante para ti?</td><td>Que si sirvieran solo las croquetas.</td></tr>
+                <tr><td>¿Qué te haría dudar o desconfiar de comprar un comedero automático?</td><td>No servir bien la cantidad de comida adecuada para el perro.</td></tr>
+                <tr><td>¿Cuánto inviertes al mes, más o menos, en tu perrito?</td><td>Como 8000 al mes.</td></tr>
+                <tr><td>¿Y es de croquetas o como de alguna otra cosita?</td><td>Croquetas, medicamento, etcétera.</td></tr>
+                <tr><td>¿Me podrías describir qué tendría un comedero automático perfecto, por favor? ¿Qué te gustaría que?</td><td>Que si sirvieran todas las croquetas, que tendría como especificaciones de, pues, la cantidad para cada perro y así. Ok.</td></tr>
+                <tr><td>Va. Pues eso es todo. Muchas gracias a los</td><td>—</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Tercera entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 3-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>La 1º pregunta es si alguna vez ha tenido algún comedero automático. No. ¿Por qué nunca he tenido 1?</td><td>Porque tengo puro perro grande y no se me hace práctico.</td></tr>
+                <tr><td>Okay. Este, si tuviera que elegir solo una función de un comedero automático, ¿cuál sería lo más importante para usted?</td><td>El horario que le puedes, este, programar el horario de la comida.</td></tr>
+                <tr><td>Okay. ¿Qué le haría dudar o desconfiar de comprar un comedero automático?</td><td>Es que no funcione.</td></tr>
+                <tr><td>¿Cuánto invierten más o menos al mes en sus perritos?</td><td>Es que tengo 6, ¿ya viste? Tú dices bastante. Este, como unos 7000 pesos.</td></tr>
+                <tr><td>7000 pesos.</td><td>O sea, si nos enferman, claro. ¿No? Nada más estamos hablando nada más de alimento. Pues sí, sí.</td></tr>
+                <tr><td>Y la última pregunta es mucho. No, está perfecto. Entonces, aparte, este, ¿podría describir qué tendría un comedero automático perfecto para usted? ¿Qué funciones le gustaría que tuviera?</td><td>¿Que te pusiera la cantidad correcta, el horario que lo podrías programar? Eso es lo básico para un comedero, yo creo.</td></tr>
+                <tr><td>Okay. ¿Es? Y una pregunta, te digo, ¿cómo calcula más o menos las porciones de sus perritos?</td><td>Esas me las, este, pone el veterinario y también me guío con el tipo de alimento que están comiendo. Va. Es que todas las bolsas dicen, sí, en cantidad o más o menos el tamaño. Sí. Y el peso, más o menos así.</td></tr>
+                <tr><td>Okay, va. Muchas gracias.</td><td>De nada. Espero te ayude porque No, sí.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Sí, no se preocupe. Muchas gracias. Óigale. Gracias. Señora de la 3º edad, más o menos, grande.<br><br>Este, ella tiene 6 perritos, y, pues, son perritos grandes, de hushkies para arriba, están gordos, aparte están grandotes. Está bien.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Cuarta entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 4-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Pendiente: pregunta no registrada (la transcripción empieza a mitad de una respuesta)</td><td>O sea, aunque voy a trabajar, regreso para darle de comer. Okay. ¿Sí? Nunca ha habido la necesidad de comprarle 1.</td></tr>
+                <tr><td>Okay, perfecto. Y si tuviera que elegir solamente una función del comedero automático, ¿qué le gustaría a usted que tuviera?</td><td>El la cantidad de de, el peso que sale de, para para que él se lo coma. Porque he visto que hay comederos que ellos siguen comiendo y sigue saliendo, sino que aquí salga solo una cantidad y después de determinado tiempo vuelva a salir otra, sus comidas diarias, sí.</td></tr>
+                <tr><td>¿Qué le haría dudar o desconfiar de comprar un comedero automático?</td><td>Que no funcione, que se atore, ¿no? Que falle la electricidad y ya no sirva. O no sé, igual ya ahora todo es de pila o carga USB. Bueno, es más confiable, creo.</td></tr>
+                <tr><td>Okay. ¿Cuánto invierte, más o menos, al mes en su perrito?</td><td>¿En comida o</td></tr>
+                <tr><td>en todo? General.</td><td>Al mes, pues, no es mucho, como 2000 pesos, tal vez, entre juguetes, botanas, comida, este, más o menos eso.</td></tr>
+                <tr><td>Okay. Y última preguntota, ¿podría describir qué qué podría tener un comedero automático para usted? O sea, ¿qué sería lo mejor que tuviera la el comedero automático perfecto?</td><td>Bueno, yo creo que sería, 1º, el peso, la cantidad de comida que sale, que se pueda escoger. 2º, que se pueda escoger un horario, por ejemplo, a las 7 de la mañana y a las 4 de la tarde. Y 3º, 1 capacidad, pues, yo creo que mínima de 4 días o 5 días, sí. Okay, perfecto.</td></tr>
+                <tr><td>Perdón, una última preguntota. ¿Más o menos usted cómo calcula la comida que le da a su perrita?</td><td>Bueno, cuando, ahorita que ya está como en el peso óptimo, entonces la la calculo en base al peso de él y la comida que se le da. Es, esto me lo dio una veterinaria. Entonces, me dice, pesa tanto, le tienes que dar tanto</td></tr>
+                <tr><td>Okay.</td><td>2 veces al día, y es lo que hago. Ya tengo como un 1 topper Ajá. Que es de ese ese peso, por decirlo, entonces ya solo lo lleno y se lo doy. Ajá.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Perfectísimo. Muchísimas gracias. Bonito día. Adiós, precioso. Señor, más o menos de unos 45 años, tiene un, la raza que le gusta hacer, el bulldog.<br><br>Creo que se llama bulldog inglés. Y, pues, nada. Ah, también lo que no logré captar en la entrevista es que él, al inicio, dice que no tiene 1 porque, este, él dice que no lo ha necesitado, ya que, por lo general, lo suele dejar en guarderías o en hoteles para perritos, y que, pues, ellos se encargan de eso.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Quinta entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 5-->
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>La 1º pregunta es si alguna vez has tenido un comedero automático para perritos. No. ¿Me puedes decir, más o menos, por qué?</td><td>Nunca me lo he planteado, no es una necesidad de mi perrita.</td></tr>
+                <tr><td>Si tuvieras que elegir solo una función para un comedor automático, ¿cuál sería como la más importante para ti?</td><td>Una función que que la batería dure. Bien.</td></tr>
+                <tr><td>¿Y qué te haría dudar o desconfiar de comprar un comedero automático?</td><td>Que el precio fuera muy elevado, para algo que no es una necesidad de un perro.</td></tr>
+                <tr><td>Okay. ¿Y cuánto inviertes, más o menos, al mes en tu perrito?</td><td>Pues, no mucho. En su alimento, bastante. Ajá. Come un alimento premium, en su baño, mensual. Y nada más.</td></tr>
+                <tr><td>Bien. ¿Y me? Perdón, ¿me podrías describir qué tendría un comedero automático perfecto? ¿Qué otras funciones te gustaría que tuviera?</td><td>Es que no con, no, o sea, no es algo que esté familiarizada ni, o sea, se me viene a la mente como algo, un tubo ahí con alimento, pero no es algo que sea, o sea, no no me interesa, o sea. Perfecto.</td></tr>
+                <tr><td>Ay, Y una última preguntota, ¿cómo calculas la cantidad de alimento que le das a tu perrito?</td><td>Por medida. Perdón. Okay, va. O sea, es algo muy sencillo, no tiene mayor ciencia. Un moldecito, siempre come lo mismo.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Okay. Muchas gracias. De nada. Chica, de más o menos unos 30 años, este, tiene un 1 chihuahua, creo. Ajá, sí es un chihuahüita.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Sexta entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 6-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>La 1º pregunta es si ustedes conocen a alguien o han tenido alguna vez un comedero automático. No. No sé si me podrían platicar más o menos por qué no, no les llama la atención.</td><td>Pues pues, más que nada porque, como le damos, este, pastillas o suplementos luego, este, pues, como con el comedor automático, como, pues, de todos modos tendríamos que nosotros, este, poner la parte de las pastillas y así. Porque como se los damos en conjunto con, se lo mezclamos con alimento húmedo. Ok. Este, pues, con que no no tiene tanto caso, pues.</td></tr>
+                <tr><td>Va. Y si tuvieras que elegir solo una función de un comedero automático, ¿qué es lo que te gustaría que tuviera?</td><td>A lo mejor que también le diera premios. Ah, pues sí. Ajá. Va. Y aparte, los proquita, los premios.</td></tr>
+                <tr><td>Okay. Este, ¿qué te haría desconfiar o como que no te gustaría de comprar un comedero automático?</td><td>Pues no sé, que se trabe y, o sea, que no sé, salgamos por un buen rato y se trabe y, pues, no le dé de comer y, pues, se quiere sin comida mi perrita.</td></tr>
+                <tr><td>Ok. ¿Y cuánto inviertes más o menos al mes en tu perrito?</td><td>¿Qué? Unos... ¿2000? Ajá, unos 2000, más o menos.</td></tr>
+                <tr><td>¿De alimento o?</td><td>Ah, entre alimento, este, consultas, premios, o de qué, baño o así.</td></tr>
+                <tr><td>Va. ¿Y qué? ¿Podrías describir el comedero automático perfecto? ¿Qué te gustaría que tuviera?</td><td>Pues yo creo que, o sea, José, lo de las croquetas, tal vez los premios, pero que también como tuviera, o sea, venía como también la parte del agua. Ok. De, o sea, como que como que fuera como tipo una fuente. Ajá. O sea, que también como que se mantenga fresquecita, este, y justo que también lo del agua, o sea, como que se pueda como refrigerar.<br><br>Ok. Para que, justo, siempre esté fresca, sobre todo en la temporada de calor.</td></tr>
+                <tr><td>Ok, perfecto. Y última preguntota, ¿cómo más o menos calculan la cantidad de alimento que le dan?</td><td>Por su peso, este, en el en el bulto viene como la tablita de lo que le deberíamos de dar. Ok, va. Y tenemos una vasculita que cada, que se lo servimos, se lo pesamos.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Va, perfecto. Pues muchísimas gracias. Bye Hasta pronto. 2 chicas, jovencitas, de aproximadamente unos 20 años. Este, tienen un, ay, ay, short squinkle.<br><br>Este, y ya.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Séptima entrevista</h4>
+            <!--Pendiente: esta entrevista está incompleta y sin descripción de la persona; podría ser el inicio de la décima entrevista, pero no está confirmado-->
+            <!--Imagen: foto o captura de la entrevista 7-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>¿Alguna vez han tenido un comedor automático o conocen a alguien que tenga?</td><td>No. ¿No?</td></tr>
+                <tr><td>¿Por qué no tienen 1 o por qué no como que estarían interesados en comprar 1?</td><td>Precio, seguramente.<br>Sí. Creo que ese sería el problema. ¿Precio? Sí. Ok.</td></tr>
+                <tr><td>Dígame, dígame. Ok. ¿Puedes ponerle pausa, o?</td><td>Sí, sí, sí, claro.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Octava entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 8-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Gracias. Este, ¿alguna vez has tenido un comedero automático para tu perrita? No. ¿No? Ok.</td><td>—</td></tr>
+                <tr><td>¿Me podrías platicar, más o menos, por qué no?</td><td>No sé, nunca lo he visto. O sea, no sabe, o sea, sí sé que existen, pero siento que son más para gatos, ¿no? ¿O qué me da esa impresión?</td></tr>
+                <tr><td>Este, si tuvieras que elegir solo una función para un comedero automático, ¿cuál sería la más importante para ti?</td><td>Yo creo que la porción la quede,</td></tr>
+                <tr><td>la que va. Este, ¿qué te haría dudar o desconfiar de comprar un comedor automático?</td><td>Ay, siento que que que no, o sea, que que deje de servir, que no de la comida cuando tienen que darla.</td></tr>
+                <tr><td>Okay. Y, este, ¿qué es lo que más te preocupa? Ay, perdón. ¿Podrías describir qué tendría el comedero automático perfecto, por favor?</td><td>Yo creo que que le pueda dar también comida húmeda, porque yo le doy a mi perro húmeda. O sea, que no sean solo croquetas.</td></tr>
+                <tr><td>Okay, va. Y última preguntota, ¿más o menos cómo calculas la porción de alimento que le das a tu perrito?</td><td>Yo le doy 2 tazas de croquetas, una vez al día, con, más o menos, 2 sobrecitos de comida húmeda.</td></tr>
+                <tr><td>Okay. Va. Muchas gracias.</td><td>De nada.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Es una chica joven, de unos 20 años, yo creo. Este, su, tiene un perrito hushkiki.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Novena entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 9-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Pues, la 1º preguntota es si alguna vez ha tenido algún comedero automático o conoce a alguien que tenga.</td><td>¿Un qué, perdón?</td></tr>
+                <tr><td>¿Comedero automático? ¿De los que sueltan el alimento para los perritos y así accesorios? No, no tengo. Ok. Este, ¿me podría platicar por qué no tiene 1 o por qué?</td><td>Pues es que ellos están acostumbrados a una hora. Ajá. Entonces, si les dejo así, van a estar comiendo todo el día. Ok. Entonces, lo que trato de controlar son sus heces.<br><br>Entonces, este, comen, este, en la mañana y en la tarde, y ya en la mañana, cuando salimos, hacen del baño, y en la tarde, cuando salimos, hacen del baño. Ok. Entonces, por eso, si no me gustaría dejarles la comida ahí, porque van a cada 5 minutos o no los voy a continuar tanto.</td></tr>
+                <tr><td>Va. Le platico igual un poquito del proyecto. Justo lo que estoy desarrollando es un comedero automático electrónico. O sea, justo la idea es que usted pueda programar como la la cantidad de comida que le quiere dar al perrito, y también los horarios, que sería. Entonces, justo la idea es para ayudarle más que nada a controlar el el peso de su perrito.<br><br>Ok. Para, pues, no tengan sobrepeso y así, ¿no? Y que no haya una doble alimentación. Entonces, este, más o menos como para que tenga ese contexto. Ok,.<br><br>Y, pues, si tuviera que elegir una función del comedero automático electrónico, ¿cuál sería la más importante para usted?</td><td>La programación de el alimento.</td></tr>
+                <tr><td>¿De la cantidad?</td><td>La cantidad, ah, de la cantidad y de los horarios.</td></tr>
+                <tr><td>Ok. ¿Y qué le haría dudar o desconfiar de comprar un comedero automático?</td><td>Como tengo 2, no sabría yo ahí la porción que come cada 1. Okay. Entonces, este, ahí no sé cómo funcionaría para llevar el control de ambos.</td></tr>
+                <tr><td>¿De los 2? Ajá. ¿En un solo comedero?</td><td>Ajá. ¿Necesaria yo 2?</td></tr>
+                <tr><td>No, de hecho, justo la idea es que tenga reconocimiento por inteligencia artificial, y que pueda reconocer a su perrita y, pues,</td><td>ya no ver eso. Ah, pues, sí, así estaría bien, para que vea yo quién comió y qué cantidad.</td></tr>
+                <tr><td>Ok, perfecto. O sea, ¿sí le gustaría recibir esas notificaciones?</td><td>Sí, sobre todo porque este es muy tragón, y a veces me deja El alimento. Sí, la chaparra. Entonces, la la idea es que cada quien se coma su porción y ya.</td></tr>
+                <tr><td>Okay. Y... Ay, un perito. ¿Cuánto invierte, más o menos, al mes, sus perritos?</td><td>Pues, en en el alimento son 6200, puro alimento. Y, este, por su baño, que son los 500 pesos, este, al mes de los 2, el baño de los 2. Está bien. Y, pues, ya, pues, casi juguetes no les compro, y, pues, sus vacunas, pero esas no son mensuales.</td></tr>
+                <tr><td>Ok. Y una última preguntota, ¿más o menos cómo calcula usted la porción de comida que les da?</td><td>Ah, por una medida que tengo. Este, al gordo le toca una taza, y a la chaparron le toca media taza.</td></tr>
+                <tr><td>Ok. ¿Y eso lo ve usted? ¿Es por el alimento?</td><td>No, por el alimento viene ahí, este, el el gramaje por peso y por raza.</td></tr>
+                <tr><td>Ok.</td><td>Y, como ya son seniors, pues ya, este, les tengo que dar un poquito menos.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Va. Muchísimas gracias. Qué. Bonito día. Adiós.<br><br>Un señor de, más o menos, 45 años, y tiene 2 perritos que ya están grandes.<br><br>Son rosa chiquita, no me acuerdo cómo se llama la rosa, pero es rosa pequeñita y ya ya están grandes los perritos.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Décima entrevista</h4>
+            <!--Pendiente: la transcripción empieza a mitad de la entrevista; el inicio podría ser la entrevista 7, pero no está confirmado-->
+            <!--Imagen: foto o captura de la entrevista 10-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Entonces, me dijeron que no, que principalmente era por el precio.</td><td>Este, bueno, yo tendría que decir que porque no conozco muy bien cuál sería el funcionamiento, ¿no? Cuáles son las ventajas o desventajas.</td></tr>
+                <tr><td>Va, perfecto. ¿Y si tuviera que elegir solo una función del del comedero, cuál sería como la más importante para usted?</td><td>Que se marcaran perfectamente las raciones que tengo que darle. Okay. Pues que se programe a cierta hora. Okay.</td></tr>
+                <tr><td>¿Y qué le haría dudar o desconfiar de comprar un comedero automático?</td><td>Su funcionamiento, ¿no? O sea, su real funcionamiento, que no fuera a fallar y que de repente le diera doble o no le diera nada.</td></tr>
+                <tr><td>Ok.</td><td>Requiriera mantenimiento. Bien.</td></tr>
+                <tr><td>¿Más o menos cuánto invierten al mes en sus perritos?</td><td>Auch. ¿Cuánto será? O sea, es que el mes pasado se me reventó el asunto por las vacunas y todo. ¿Qué será? ¿Unos 500 mensuales?<br><br>¿En alimento nada más? Más, ¿verdad? Un promedio de 1500 entre las 2, se me ocurre. Mensuales, sí. ¿Y únicamente de alimentos o?<br><br>Sí. Sí, champús, este, las uñitas con con la estética. Creo que por ahí va. Bueno, 509500, va.</td></tr>
+                <tr><td>Y una última preguntota. Sí. Este, ¿cómo calculan las raciones de comida que le dan a sus perritos?</td><td>Dios. Este, con el humor que amanezca yo cada día.</td></tr>
+                <tr><td>Sí. Aja de buen cubero, ¿no?</td><td>Sí, sí, sí, qué horrible.</td></tr>
+                <tr><td>Pues muchísimas gracias, eso es todo.</td><td>Gracias a ti. Sí. Que te traiga muy bien y que, este, y que nos ayudes. Sí. A la mejor vida de ellos.<br><br>Sí. Muchas gracias, gracias.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Una, ay, hijo, creo, era un, hay de hacer un pug. Es un pug y un chihuahuita chiquito, pero el chihuahua sí se veía medio gordillo, entonces está bien.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Undécima entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 11-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>Hola, precioso. Este, bueno, la 1º pregunta es si alguna vez han tenido algún comedero automático electrónico, de estos que sueltan la comida No. El ¿conoce a alguien que tenga?</td><td>Sí, mi hermana.</td></tr>
+                <tr><td>Ok. ¿Me podrían platicar por qué no tienen 1?</td><td>Porque siempre hay alguien en la casa y ya tiene como su rutina de comer, pero nunca hemos probado un comedero automático.</td></tr>
+                <tr><td>Ok. Este, si tuviera que elegir solo una función, ¿cuál sería la más importante para esta que tuviera?</td><td>O sea, pues, caso de que salieras de viaje o eso, que ya no no habría problema de que alguien la llevara a cuidar o eso, y, que el alimento estuviera seguro.</td></tr>
+                <tr><td>Ok. ¿Y qué le haría dudar o desconfiar de comprar un comedero automático electrónico?</td><td>Que no funcionara y se quedara sin comer.</td></tr>
+                <tr><td>O que se pesquera la comida.</td><td>Exacto.</td></tr>
+                <tr><td>¿Sí? Ok. ¿Y cuánto invierte más o menos al mes en su perito?</td><td>Híjole. Este, no sé, 3, 4000 veces.</td></tr>
+                <tr><td>¿De alimento?</td><td>Entre alimento, baños, este, artículos, lo que sea, premios. Sí, más o</td></tr>
+                <tr><td>menos. Gracias. ¿Y me podría describir qué es lo que tendría un comedero automático perfecto? ¿Qué es lo que le gustaría que tuviera? ¿Funciones?</td><td>No sé, tal vez que desde el teléfono tuviera alguna camarita que pudieras ver si sí sale, si está comiendo, si ya se acabó la comida. Creo que sería útil.</td></tr>
+                <tr><td>Ok, va. Y la última preguntota es, más o menos, ¿cómo calculan la cantidad de alimento o las porciones que le dan a su perrito?</td><td>O sea, es la que dice el veterinario, que nos va cambiando según va creciendo, y la que él nos dice y cuántas veces al día, pero es lo que dice el veterinario.</td></tr>
+                <tr><td>Nota de la entrevistadora</td><td>Ok. Pues muchísimas gracias. Sí. No está tanda. Una parejita, jóvenes, aproximadamente unos veintitantos.<br><br>Tienen un perrito grande, más o menos como el tamaño de un pastor belga.</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h4>Duodécima entrevista</h4>
+            <!--Imagen: foto o captura de la entrevista 12-->
+
+            <!--Fin imagen-->
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+              <tbody>
+                <tr><td>O de video?</td><td>No, no, no, de audio. Ay, qué pena.</td></tr>
+                <tr><td>No te preocupes. Vale. Sí, sí, sí, sí.<br><br>Este, la 1º preguntota es si alguna vez has tenido un comedero automático, entendido como, o sea, estos que son electrónicos y que como que tú programas la la, ¿cómo se llama? La porción y se las dan Okay. Cierto tiempo.</td><td>No, no he tenido ninguno.</td></tr>
+                <tr><td>¿No conoces a alguien que tenga?</td><td>Tengo una amiga que tiene gatos y sí tiene 1. Okay. Que el comedor automático, ¿no? Sí, sí, sí, sí.</td></tr>
+                <tr><td>Okay, va, perfecto. La otra es, ¿por qué no tienes 1 o por qué no te interesa?</td><td>No lo he pensado. Qué buena pregunta. Sí, pero no sé, no sé, no lo he pensado. O sea, bueno, sí lo he pensado, pero, pues, no me he dado el tiempo de, pues, investigar y ver. Buscar.<br><br>Ajá, justo.</td></tr>
+                <tr><td>Va. Otra preguntota es, si tuvieras que elegir solo una función, ¿cuál sería la más importante para ti que tú?</td><td>¿Función del comedero? Sí. No manches, qué difícil pregunta. ¿Alguna función? Sí.<br><br>Oye, no sé. O sea, quizá, no sé cómo es la higiene de los comederos, la verdad. Okay. O sea, por eso, no sé, también me, por ejemplo, los del agua, igual, como que pienso en qué en qué tan higiénico es. Obviamente, pues, ¿no?<br><br>También 1 hay que limpiarlo y demás, pero, pues, no sé. Yo diría que, pues sí, la higiene, tal vez, el comedero.</td></tr>
+                <tr><td>Va. La otra preguntota es, ¿qué te haría dudar o desconfiar de comprar un comedero automático?</td><td>¿Qué me haría dudar? La verdad, yo creo que solo los reviews, porque yo creo que sí es un, sería un buen, pues sí sería un buen un buen, no sé, objeto tenerlo en casa. Ajá. Sí.</td></tr>
+                <tr><td>Ok. ¿Y, más o menos, cuánto inviertes al mes en tus perritos?</td><td>¿En qué? ¿En croquetas, en general? Sí. No manches, por las 2. Bueno, de cada una entre baño.<br><br>Yo creo que serían como 2 por cada una, 2000 por cada 1.</td></tr>
+                <tr><td>Sé 4, más o menos. Sí, ajá, va. ¿Y me podrías describir el comedero perfecto?</td><td>El comedero perfecto. ¿Qué te gustaría? 1, pues, obviamente, ¿no? La medida, la estatura, o sea, que se acople a a la estatura de cada una de las perras. Creo que, algo que me gustaría, también, ¿no?<br><br>Depende de las perras, pues, que ellas solitas puedan, no sé, hacer que la comida salga. O sea, no que sea automático, sino que, cuando ellas quieran, pues, no sé, sepan que si se acercan o algo o que ahí va a salir comida. Okay. Va. Y, pues, la cantidad suficiente.<br><br>No sé, que se pueda programar de que, por ejemplo, ella obviamente come muchísimo más que la chiquita, entonces, como que programar eso, ¿no? De que cuánta, el gramaje, ¿no? De de Ok. De cada una de ellas y el tiempo.</td></tr>
+                <tr><td>Ok, vale. Y otra pregunta, ¿más o menos cómo calculas la cantidad o la porción de croquetas que le tengas cada?</td><td>Tengo una pala en casa y tiene como, o sea, obviamente, pues, ya la medí, entonces tengo igual una báscula y dependiendo, tú sabes, ¿no? Del veterinario te dice más o menos cuánto y, pues, así lo así lo mido, va.</td></tr>
+                <tr><td>Ajá. Y última preguntota. Sí. Este, si ya hubiera esta función, esta aplicación y este comedero que te pudiera dar todo lo que te gusta, ¿sí comprarías el comedero automático?</td><td>Sí, claro, claro que sí lo compraría. Sí, definitivamente, porque, pues, mucha gente, pues, trabaja, ¿no? Bueno, todo mundo trabaja, y creo que sería muy útil tanto para mí como para ellas, como para las personas que, de repente, las tienen que cuidar cuando no estoy yo. Sí. ¿No?<br><br>Ellas, no sé, como que sean autónomas en cuanto a su alimento. Entonces, sí, creo que sí lo sí lo haría, la verdad.</td></tr>
+                <tr><td>Gracias. Y última preguntota, ¿cuánto estarías dispuesto a invertir por un comedero automático electrónico?</td><td>Mira,</td></tr>
+                <tr><td>PENDIENTE: la transcripción llegó cortada</td><td>PENDIENTE: falta el resto de la respuesta sobre cuánto estaría dispuesta a invertir y la descripción de la persona (perfil y raza).</td></tr>
+              </tbody>
+            </table>
+            </div>
+
+            <h3 style="color: var(--primary-dark, #0895b1); border-bottom: 2px solid #ade8f4; padding-bottom: 8px; margin-top: 40px;">Insights por persona</h3>
+            <div style="overflow-x: auto;">
+            <table class="table table-bordered">
+              <thead class="table-dark"><tr><th>#</th><th>Persona</th><th>Por qué no tiene comedero</th><th>Qué le gusta / qué quiere</th><th>Qué le preocupa o no le gusta</th><th>Recomendaciones e ideas</th><th>Gasto mensual y cómo calcula la porción</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Chica joven, labrador (grande/mediano)</td><td>Desconoce el tema y le da miedo el tema de las porciones</td><td>Programar horarios de comida</td><td>Consumo de energía si debe estar conectado todo el día</td><td>"Safety zone" bajo el comedero y el agua para lo que se cae o salpica; recargable o con baterías, pero eficiente</td><td>Solo croquetas (no sabe el monto). Hoy da comida a libre demanda</td></tr>
+                <tr><td>2</td><td>Niña de ~12 años, schnauzer</td><td>"No se le ha ocurrido"</td><td>Que sirva las croquetas</td><td>Que no sirva la cantidad adecuada</td><td>Especificar la cantidad según cada perro</td><td>~$8,000 (croquetas, medicamento, etc.)</td></tr>
+                <tr><td>3</td><td>Señora de la tercera edad, 6 perros grandes</td><td>Tiene puros perros grandes y no le parece práctico</td><td>Programar el horario y que sirva la cantidad correcta ("lo básico")</td><td>Que no funcione</td><td>Pensar en perros grandes, que comen mucho y son varios</td><td>~$7,000 solo en alimento. Porciones: indicación del veterinario y tabla de la bolsa por tamaño y peso</td></tr>
+                <tr><td>4</td><td>Señor de ~45 años, bulldog inglés</td><td>Nunca lo ha necesitado: regresa a darle de comer o lo deja en guarderías u hoteles</td><td>Control del peso o cantidad que sale; horarios (ej. 7 a.m. y 4 p.m.); capacidad de 4 a 5 días</td><td>Que no funcione, que se atore, que falle la electricidad</td><td>Que sirva una porción y hasta pasado cierto tiempo salga la siguiente, sin servir continuo; pila o carga USB le da más confianza</td><td>~$2,000 (juguetes, botanas, comida). Porción por peso según su veterinaria, con un "topper" medidor 2 veces al día</td></tr>
+                <tr><td>5</td><td>Chica de ~30 años, chihuahua</td><td>Nunca lo ha planteado; no lo ve como necesidad</td><td>Que la batería dure (su función principal)</td><td>Precio elevado para algo que no considera necesidad. Se lo imagina como "un tubo con alimento" y no le interesa</td><td>Batería de larga duración. Es un segmento poco interesado, así que habría que comunicar el valor</td><td>Alimento premium y baño mensual (sin monto). Porción por medida (un "moldecito"), siempre igual</td></tr>
+                <tr><td>6</td><td>Dos chicas de ~20 años, perrita ("short squinkle")</td><td>Le dan pastillas o suplementos mezclados con comida húmeda, y el comedero no resolvería eso</td><td>Que también dé premios; que incluya agua tipo fuente</td><td>Que se trabe y la perrita se quede sin comer cuando salen un rato</td><td>Fuente de agua que se mantenga fresca, incluso refrigerada, sobre todo en temporada de calor</td><td>~$2,000 (alimento, consultas, premios, baño). Porción por peso con la tabla del bulto y báscula</td></tr>
+                <tr><td>7</td><td>Entrevista incompleta (sin identificar)</td><td>Precio, "seguramente"</td><td>—</td><td>El precio</td><td>Dato incompleto (se pausó la entrevista)</td><td>—</td></tr>
+                <tr><td>8</td><td>Chica de ~20 años, husky</td><td>Nunca lo ha visto; cree que son más para gatos</td><td>Que sirva la porción correcta</td><td>Que deje de servir o no dé la comida a su hora</td><td>Que acepte comida húmeda, no solo croquetas</td><td>2 tazas de croquetas una vez al día más ~2 sobrecitos de comida húmeda (monto no dicho)</td></tr>
+                <tr><td>9</td><td>Señor de ~45 años, 2 perros ya grandes/seniors</td><td>No deja comida libre: comen a horas fijas para controlar sus necesidades</td><td>Programar cantidad y horarios. Le gustó el reconocimiento por IA y las notificaciones de quién comió y cuánto</td><td>No sabría cómo controlar la porción de cada uno de sus 2 perros</td><td>Reconocimiento individual por IA; notificaciones. Uno es "muy tragón" y el otro deja comida</td><td>~$6,200 en alimento más ~$500 de baño (ambos). Porción: 1 taza y 1/2 taza según gramaje del alimento; menos por ser seniors</td></tr>
+                <tr><td>10</td><td>Persona con un pug y un chihuahua</td><td>Precio y desconocimiento de su funcionamiento, ventajas y desventajas</td><td>Raciones bien marcadas y programación por hora</td><td>Que falle o dé doble porción o ninguna; que requiera mantenimiento</td><td>Raciones claras, fiabilidad y poco mantenimiento</td><td>Respuesta confusa, de ~$500 a ~$1,500 entre los 2 (alimento, champú, estética). Porciones "de buen cubero", según su humor</td></tr>
+                <tr><td>11</td><td>Pareja joven, perro tipo pastor belga</td><td>Siempre hay alguien en casa y ya tienen rutina. Conocen a su hermana con uno</td><td>Poder salir de viaje sin depender de alguien; que el alimento esté seguro</td><td>Que no funcione y se quede sin comer; que se atore la comida</td><td>Cámara en el teléfono para ver si sale, si está comiendo y si se acabó la comida</td><td>~$3,000 a $4,000 (alimento, baños, artículos, premios). Porción: la que indica el veterinario, que va cambiando según crece</td></tr>
+                <tr><td>12</td><td>Dueña de 2 perras</td><td>No lo ha pensado ni investigado; conoce uno de gatos de una amiga</td><td>Que se adapte a la estatura de cada perra; que ellas puedan activar la salida de comida al acercarse; programar gramaje y tiempo por perra</td><td>Higiene (también del agua) y las reseñas</td><td>Altura ajustable; configuración individual por perra; limpieza fácil. Sí lo compraría: sería útil para ella y para quienes las cuidan</td><td>~$2,000 por perra (~$4,000). Porción con pala medida y báscula, según el veterinario</td></tr>
+              </tbody>
+            </table>
+            </div>
+          <!--Fin SECCIÓN: ENTREVISTAS-->
+
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 3 · RESUMEN EJECUTIVO Y EQUIPO  (guía: secciones 0 y 1)
+        ════════════════════════════════════════════════════════ -->
+        <section id="resumen" class="week-section">
+          <h2>Resumen ejecutivo</h2>
+          <p style="font-size: 0.9em; color: #666;">Versión 1, semana 9 · Se actualiza al cierre del proyecto.</p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; align-items: center; margin: 20px 0;">
+            <div style="text-align: center;">
+              <!--Imagen: logotipo de Wooffi (subir a assignments/final/img/logo_wooffi.png)-->
+              <img src="assignments/final/img/logo_wooffi.png" alt="Logotipo de Wooffi" style="width: 100%; max-width: 220px; height: auto;">
+              <!--Fin imagen-->
+            </div>
+            <div>
+              <h3 style="margin-top: 0;">Wooffi</h3>
+              <p><strong>Propuesta de valor:</strong> Wooffi: calidad de vida para tu compañero de vida. Que su peso deje de ser una preocupación en casa.</p>
+              <p><strong>Oferta:</strong> un dispensador automático que pesa cada porción en gramos, un arnés con báscula para pesar al perro en casa y una app con IA que calcula la porción correcta según su peso actual y su peso ideal.</p>
+            </div>
+          </div>
+
+          <!--Imagen: render final del comedero (subir a assignments/final/img/render_final.jpg)-->
+          <div style="text-align: center; margin: 20px 0;">
+            <img src="assignments/final/img/render_final.jpg" alt="Render final de Wooffi" style="width: 100%; max-width: 500px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+          </div>
+          <!--Fin imagen-->
+
+          <h3>Tres cifras clave</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Mercado alcanzable</h4>
+              <p><strong>≈ 1.18 millones de hogares</strong> con perro con sobrepeso, internet y capacidad de pago (SAM; dos filtros son supuestos por verificar).</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Precio</h4>
+              <p><strong>$3,290</strong> el comedero (incluye arnés y báscula para pesar al perro) y <strong>$149 al mes</strong> la suscripción a la app con IA (hipótesis por validar con la landing).</p>
+            </div>
+            <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+              <h4 style="margin-top:0;">Economía unitaria</h4>
+              <p><strong>LTV ÷ inversión = 1.35</strong> contra una meta de 3. Con veterinarias como canal y plan anual llega a <strong>4.0</strong>.</p>
+            </div>
+          </div>
+
+          <h3>Enlaces</h3>
+          <div style="overflow-x: auto;">
+          <table class="table table-bordered">
+            <thead class="table-dark"><tr><th>Recurso</th><th>Enlace</th></tr></thead>
+            <tbody>
+              <tr><td>Repositorio</td><td><!--Pendiente: pegar enlace al repositorio-->PENDIENTE</td></tr>
+              <tr><td>Landing page</td><td><!--Pendiente: pegar URL publicada-->PENDIENTE</td></tr>
+              <tr><td>Video de respaldo de la demo</td><td><!--Pendiente: pegar enlace al video-->PENDIENTE</td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <div class="notes-container" style="background-color: #fff3cd; border-left: 5px solid #ffb703; padding: 15px; margin: 20px 0;">
+            <h4 style="margin-top:0;">Estado del proyecto</h4>
+            <p>El comedero dispensa y pesa la porción con una báscula calibrada a ±3–5 g; la app, la landing y las pruebas con usuarios están en construcción.</p>
+          </div>
+
+          <h2 style="margin-top: 40px;">Equipo</h2>
+          <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+            <h4 style="margin-top:0;">Daniela Barranco · Fundadora de Wooffi</h4>
+            <p>Estudiante de Ingeniería de Negocios con formación en fabricación digital. Desarrollo el proyecto de manera individual, por lo que soy responsable de todas sus áreas:</p>
+            <ul>
+              <li><strong>Negocio:</strong> investigación de mercado, entrevistas con usuarios, propuesta de valor, modelo de ingresos, costos y viabilidad financiera.</li>
+              <li><strong>Diseño y manufactura:</strong> diseño en SolidWorks, impresión 3D del tornillo sinfín y diseño de la carcasa de acero inoxidable.</li>
+              <li><strong>Electrónica y firmware:</strong> esquemático en KiCad, fabricación de la placa, calibración de la báscula y programación de la XIAO ESP32-S3.</li>
+              <li><strong>Aplicación e IA:</strong> definición de la app y del cálculo de porciones con IA.</li>
+            </ul>
+            <p>Al trabajar de forma individual no se requiere un acuerdo de colaboración; las asesorías del profesor y del laboratorio se documentan en cada semana.</p>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 4 · OPORTUNIDAD Y MERCADO  (guía: secciones 2, 4, 5 y 6)
+        ════════════════════════════════════════════════════════ -->
+        <section id="mercado" class="week-section">
+          <h2>Oportunidad y mercado</h2>
+          <p style="font-size: 0.9em; color: #666;">Versión 2, semana 9 · Cambia el problema principal respecto a la semana 2.</p>
+
+          <div class="tabs-container">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="openTab(event, 'tab-problema')">Problema</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-tam')">TAM, SAM y SOM</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-propuesta')">Propuesta de valor</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-pi')">Propiedad intelectual</button>
+            </div>
+
+            <!-- Problema y Pain-Gain Map -->
+            <div id="tab-problema" class="tab-content active">
+              <h3>El problema</h3>
+              <p><strong>Decisión:</strong> el problema principal es la <strong>falta de control en la alimentación de los perros</strong>. Esa falta de control lleva a alimentarlos dos veces, a no saber la cantidad correcta de comida y, con el tiempo, a problemas de salud como el sobrepeso o la desnutrición.</p>
+              <p><strong>Evidencia:</strong> entre 35 y 42% de los perros en México tiene sobrepeso u obesidad (semana 2). En las 15 entrevistas, la mayoría calcula la porción "a ojo", con una taza o según su humor; solo las familias que ya recibieron un diagnóstico veterinario pesan la comida.</p>
+              <p><strong>Qué cambió:</strong> en la semana 2 el eje era la coordinación entre cuidadores. Las entrevistas mostraron que la doble alimentación es solo una de las consecuencias; el problema de fondo es que nadie sabe cuánto debe comer el perro.</p>
+
+              <h3>Pain-Gain Map (versión final)</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Dolores (de mayor a menor)</th><th>Ganancias que busca el dueño</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>D1.</strong> No sabe cuál es la porción correcta para su perro y sirve "a ojo".</td><td><strong>G1.</strong> Certeza de que su perro come lo que necesita, en gramos.</td></tr>
+                  <tr><td><strong>D2.</strong> El perro come dos veces porque nadie lleva el control de si ya comió.</td><td><strong>G2.</strong> Saber que ya comió sin tener que preguntar en casa.</td></tr>
+                  <tr><td><strong>D3.</strong> El sobrepeso o la desnutrición se notan cuando ya hay un diagnóstico (por ejemplo, displasia de cadera).</td><td><strong>G3.</strong> Prevenir enfermedades y gastos veterinarios antes de que aparezcan.</td></tr>
+                  <tr><td><strong>D4.</strong> Seguir una prescripción veterinaria exige pesar cada porción a diario.</td><td><strong>G4.</strong> Que la dieta del veterinario se cumpla sola, todos los días.</td></tr>
+                  <tr><td><strong>D5.</strong> El alimento de control de peso es caro y se abandona.</td><td><strong>G5.</strong> Bajar de peso con su alimento habitual en la porción correcta.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>Cruce más fuerte:</strong> D1 × G1. Ningún comedero actual calcula la porción a partir del peso del perro y la pesa al servirla.</p>
+            </div>
+
+            <!-- TAM SAM SOM -->
+            <div id="tab-tam" class="tab-content">
+              <h3>Tamaño de mercado</h3>
+              <p><strong>Decisión:</strong> el mercado alcanzable son los hogares con un perro con sobrepeso, con internet y con capacidad de pago por un comedero de $3,290.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Filtro</th><th>Valor</th><th>Resultado</th><th>Fuente</th></tr></thead>
+                <tbody>
+                  <tr><td>Viviendas particulares habitadas</td><td>35.2 millones</td><td>35.2 M</td><td>INEGI, Censo 2020</td></tr>
+                  <tr><td>Viviendas con al menos un perro</td><td>53.3%</td><td>18.8 M</td><td><a href="https://www.yucatan.com.mx/merida/2026/07/21/dia-mundial-del-perro-bajan-3-2-los-canes-mascotas-en-yucatan-y-5-8-en-mexico.html" target="_blank">INEGI, ENBIARE 2025</a></td></tr>
+                  <tr><td><strong>TAM:</strong> con perro con sobrepeso u obesidad</td><td>35% (piso del rango 35–42%)</td><td><strong>6.57 M hogares</strong></td><td>Semana 2 (verificado)</td></tr>
+                  <tr><td>Con internet en casa</td><td>72%</td><td>4.73 M</td><td>SUPUESTO, por verificar con ENDUTIH</td></tr>
+                  <tr><td><strong>SAM:</strong> con capacidad de pago</td><td>25%</td><td><strong>1.18 M hogares</strong></td><td>SUPUESTO, por verificar con AMAI</td></tr>
+                  <tr><td><strong>SOM:</strong> meta a 2 años</td><td>≈ 0.08% del SAM</td><td><strong>1,000 clientes</strong></td><td>Meta propia: 100 el año 1 y 900 el año 2</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p>El SOM de 1,000 clientes equivale a ≈ <strong>$4.5 millones de pesos</strong> en su primer año ($3,290 de hardware + 70% suscritos × 12 meses × $149).</p>
+              <p><strong>Qué falta:</strong> verificar los dos filtros marcados como supuesto. En México hay 41.2 millones de perros en los hogares (<a href="https://www.adn40.mx/mexico/2026-07-16/los-favoritos-son-los-perros-o-los-gatos-7-de-cada-10-hogares-en-mexico-tienen-una-mascota/" target="_blank">ENBIARE 2025</a>).</p>
+            </div>
+
+            <!-- Propuesta de valor -->
+            <div id="tab-propuesta" class="tab-content">
+              <h3>Propuesta de valor y oferta</h3>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+                  <h4 style="margin-top:0;">Propuesta de valor</h4>
+                  <p>"Wooffi: calidad de vida para tu compañero de vida. Que su peso deje de ser una preocupación en casa."</p>
+                </div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;">
+                  <h4 style="margin-top:0;">Oferta</h4>
+                  <p>Un dispensador automático de comida para perros con sensor de peso y app con IA que calcula la dieta.</p>
+                </div>
+              </div>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Marco</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr><td>Pirámide de Bain</td><td>10 valores: 7 funcionales, 2 emocionales y 1 life-changing (da esperanza de prevenir enfermedades como la displasia de cadera).</td></tr>
+                  <tr><td>Insightful</td><td>Nadie automatiza hoy el cumplimiento de una porción exacta calculada a partir del peso del perro.</td></tr>
+                  <tr><td>Unique</td><td>La ventaja está en el cálculo de la porción con IA y en pesarla al servir, no en el dispensador.</td></tr>
+                  <tr><td>Targeted</td><td>Familias cuyo perro ya recibió un diagnóstico o una prescripción veterinaria de peso.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p>Detalle completo en la <a href="assignments/weeks/w04/week4.html">semana 4</a>.</p>
+            </div>
+
+            <!-- Propiedad intelectual -->
+            <div id="tab-pi" class="tab-content">
+              <h3>Propiedad intelectual, marca y vigilancia</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Tema</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr><td>Marca</td><td>"Wooffi" no tiene coincidencias en el IMPI; tampoco 9 de sus 12 variantes. Clases de Niza: 9 (app e IA) y 7 u 11 (dispensador).</td></tr>
+                  <tr><td>FTO</td><td><strong>Media.</strong> De cerca de 80 patentes revisadas en SIGA, LATIPAT y Lens.org, ninguna vigente cubre el mecanismo; queda pendiente analizar a fondo la de Iams (MX 2011009231 A).</td></tr>
+                  <tr><td>Ajuste</td><td>El dispensado con tornillo sinfín y báscula es un mecanismo conocido, así que el diferenciador se protege en el software y no en el mecanismo.</td></tr>
+                  <tr><td>Estrategia de protección</td><td>1) Registrar la marca en las clases 9 y 11. 2) Proteger el prompt y la lógica del cálculo como secreto industrial. 3) No patentar el mecanismo por ahora.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p>Detalle completo en la <a href="assignments/weeks/w03/week3.html">semana 3</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 5 · PRODUCTO  (guía: secciones 7, 8, 9, 10 y 11)
+        ════════════════════════════════════════════════════════ -->
+        <section id="producto" class="week-section">
+          <h2>Producto</h2>
+          <p style="font-size: 0.9em; color: #666;">Versión 2, semana 9 · Actualizado con el diseño construido.</p>
+
+          <div class="tabs-container">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="openTab(event, 'tab-pds')">PDS</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-arquitectura')">Arquitectura</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-diseno')">Diseño</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-prototipos')">Prototipos</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-manufactura')">Manufactura y BOM</button>
+            </div>
+
+            <!-- PDS -->
+            <div id="tab-pds" class="tab-content active">
+              <h3>Especificación del producto (PDS)</h3>
+              <p>La columna de estado indica si el requerimiento se cumple, no se cumple, sigue pendiente o quedó obsoleto con el diseño final.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>ID</th><th>Requerimiento</th><th>Criterio de verificación</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>F-01</td><td>Dispensar automáticamente según la programación de la app.</td><td>100% de los eventos programados en 7 días, con registro de log.</td><td><!--Estado-->PENDIENTE</td></tr>
+                  <tr><td>F-02</td><td>Medir el peso del perro con un arnés ajustable y una báscula colgante incluidos con el comedero.</td><td>El dueño pesa al perro con el arnés y la báscula, y la app registra el peso en cada revisión que solicita.</td><td>CUMPLE (cambió el método)</td></tr>
+                  <tr><td>F-03</td><td>Calcular la porción según el objetivo de peso con IA.</td><td>Recalcula en ≤ 24 h tras un cambio de peso.</td><td>PENDIENTE</td></tr>
+                  <tr><td>F-04</td><td>Registrar cada evento (fecha, hora, gramos, peso).</td><td>Historial completo de las últimas 4 semanas.</td><td>PENDIENTE</td></tr>
+                  <tr><td>F-05</td><td>Dos o más cuidadores ven el mismo registro.</td><td>El segundo usuario lo ve en ≤ 5 min.</td><td>PENDIENTE</td></tr>
+                  <tr><td>F-06</td><td>Notificar a los cuidadores que el perro ya comió.</td><td>Notificación a todos en ≤ 2 min.</td><td>PENDIENTE</td></tr>
+                  <tr><td>F-07</td><td>Configurar el perfil del perro sin soporte.</td><td>Un usuario no capacitado lo completa solo.</td><td>PENDIENTE</td></tr>
+                  <tr><td>F-08</td><td>Dispensar aunque no haya internet.</td><td>Dispensa sin conexión y sincroniza al volver la señal.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-01</td><td>Precisión de la porción dispensada.</td><td>Error ≤ ±5% del peso calculado.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-02</td><td>Precisión de la báscula para pesar al perro.</td><td>±0.1–0.2 kg con el arnés.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-03</td><td>Latencia de actualización en la app.</td><td>≤ 10 s con WiFi estable.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-04</td><td>Capacidad del depósito.</td><td>2–4 L, ≥ 5 días para un perro mediano.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-05</td><td>Confiabilidad del dispensador.</td><td>Fallos ≤ 5% en 30 días.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-06</td><td>Rango de peso de perros soportado.</td><td>2–40 kg.</td><td>PENDIENTE</td></tr>
+                  <tr><td>D-07</td><td>Frecuencia de dispensado configurable.</td><td>1 a 6 eventos por día.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-01</td><td>Peso actual y tendencia en la app.</td><td>Gráfica en ≤ 2 toques.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-02</td><td>Conexión por WiFi doméstico.</td><td>2.4 GHz con reconexión automática.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-03</td><td>Confirmación local de cada dispensado.</td><td>Señal visible a ≥ 1 m en el 100% de los eventos.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-04</td><td>Instalación sin conocimientos técnicos.</td><td>Unboxing y configuración en ≤ 15 min.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-05</td><td>Agregar cuidadores desde la app.</td><td>Segundo cuidador en ≤ 3 min.</td><td>PENDIENTE</td></tr>
+                  <tr><td>I-06</td><td>Compatibilidad con Android e iOS.</td><td>Funciona en ambos sistemas.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-01</td><td>Costo de materiales dentro del presupuesto.</td><td>≤ $1,500 por unidad.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-02</td><td>Terminar dentro del calendario del curso.</td><td>Funcional antes de la evaluación final.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-03</td><td>Componentes disponibles a tiempo.</td><td>Entrega dentro del plazo del proyecto.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-04</td><td>Fabricable con el equipo del Fab Lab.</td><td>Sin maquinaria externa.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-05</td><td>Material seguro en contacto con el alimento.</td><td>Material apto para contacto alimentario.</td><td>PENDIENTE</td></tr>
+                  <tr><td>R-06</td><td>Sin infraestructura adicional en casa.</td><td>Solo WiFi y toma eléctrica.</td><td>PENDIENTE</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>First-iteration product:</strong> el ciclo registrar peso → calcular porción → dispensar y pesar → confirmar con LED funciona sin intervención del equipo.</p>
+            </div>
+
+            <!-- Arquitectura -->
+            <div id="tab-arquitectura" class="tab-content">
+              <h3>Arquitectura del sistema (versión final)</h3>
+              <p><strong>Decisión:</strong> arquitectura híbrida. El dispensado y el pesaje viven en el comedero y funcionan sin internet; el cálculo de la porción con IA vive en la nube.</p>
+              <ol>
+                <li><strong>Dato:</strong> la persona registra en la app los datos del perro (raza, alimento y peso). Para el peso, le pone al perro el arnés ajustable, lo cuelga del aro con la báscula y captura la lectura. Se hace al inicio y en cada revisión periódica que la propia app solicita.</li>
+                <li><strong>Cálculo:</strong> la app envía el alimento, sus datos nutrimentales, la raza, el peso actual y el peso ideal al modelo de IA, que devuelve los gramos por comida.</li>
+                <li><strong>Envío:</strong> la porción y el horario llegan por WiFi a la XIAO ESP32-S3, que los guarda en memoria.</li>
+                <li><strong>Dispensado:</strong> a la hora programada el motor gira el tornillo sinfín y la báscula (4 celdas + HX711) mide los gramos que salen; al llegar a la porción, el motor se detiene.</li>
+                <li><strong>Confirmación:</strong> LED verde = ya dispensó; rojo parpadeando = problema (por ejemplo, atasco); azul = sin conexión.</li>
+                <li><strong>Antiatasco:</strong> si los gramos no suben, el sinfín da una vuelta y retrocede un poco para liberar la croqueta.</li>
+                <li><strong>Sin internet:</strong> el comedero sigue dispensando la última porción guardada y sincroniza el registro al volver la señal.</li>
+              </ol>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Componente</th><th>Semana 5</th><th>Versión final</th><th>Por qué cambió</th></tr></thead>
+                <tbody>
+                  <tr><td>Controlador</td><td>ESP32-S3 con cámara</td><td>XIAO ESP32-S3</td><td>La cámara no es necesaria para la primera versión.</td></tr>
+                  <tr><td>Pesaje</td><td>Báscula del perro integrada + báscula del plato</td><td>Una báscula bajo el contenedor + arnés con báscula colgante para el perro</td><td>Integrar la báscula del perro al comedero era caro y lento; el arnés pesa al perro sin hardware adicional en el comedero.</td></tr>
+                  <tr><td>Dosificador</td><td>Rotor con NEMA 17</td><td>Tornillo sinfín con motor JGA25-370 y L298N</td><td>Más simple y con control directo de la cantidad.</td></tr>
+                  <tr><td>Interfaz local</td><td>Pantalla</td><td>3 LEDs</td><td>Menor costo; el estado se entiende a distancia.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <!--Imagen: esquemático (subir esquematico_wooffi.png a assignments/final/img/)-->
+              <div style="text-align: center; margin: 20px 0;">
+                <img src="assignments/final/img/esquematico_wooffi.png" alt="Esquemático de Wooffi" style="width: 100%; max-width: 700px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+              </div>
+              <!--Fin imagen-->
+            </div>
+
+            <!-- Diseño -->
+            <div id="tab-diseno" class="tab-content">
+              <h3>Diseño del producto</h3>
+              <p><strong>Decisión:</strong> el concepto C2 "Torre" ganó la matriz de Pugh (deseabilidad 50%, factibilidad 50%) por no perder en costo, complejidad ni tiempo de prototipo. Detalle en la <a href="assignments/weeks/w06/week6.html">semana 6</a>.</p>
+              <p><strong>Del boceto al producto:</strong> la Torre se construyó como una caja vertical de acero inoxidable 430 de 220 × 220 × 845 mm, con pisos internos del mismo material, un tornillo sinfín impreso en PLA y la báscula bajo el contenedor.</p>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0;">
+                <div style="text-align: center;">
+                  <!--Imagen: boceto técnico con cotas-->
+                  <img src="assignments/final/img/boceto_cotas.jpg" alt="Boceto técnico con cotas" style="width: 100%; max-width: 400px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+                  <p style="font-size: 0.9em; color: #666;">Boceto técnico con cotas</p>
+                </div>
+                <div style="text-align: center;">
+                  <!--Imagen: render del boceto (PENDIENTE)-->
+                  <img src="assignments/final/img/render_boceto.jpg" alt="Render del boceto técnico" style="width: 100%; max-width: 400px; height: auto; border-radius: 8px; border: 1px solid #dee2e6;">
+                  <p style="font-size: 0.9em; color: #666;">Render del boceto (pendiente)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prototipos -->
+            <div id="tab-prototipos" class="tab-content">
+              <h3>Prototipos y evidencia</h3>
+              <p>Cada prototipo respondió una pregunta concreta. Esta es la línea de aprendizaje del proyecto.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>#</th><th>Pregunta</th><th>Qué se construyó</th><th>Evidencia</th><th>Aprendizaje y cambio</th></tr></thead>
+                <tbody>
+                  <tr><td>P1</td><td>¿Las 4 celdas de 50 kg pesan croquetas con precisión?</td><td>Báscula con 4 celdas + HX711 y sketch de calibración.</td><td>Deriva de miles de cuentas sin carga; 1 kg ≈ ±1,000 cuentas y no regresaba a cero.</td><td>Las celdas no podían flexionar. Se diseñó un soporte que las eleva.</td></tr>
+                  <tr><td>P2</td><td>¿El soporte elevado corrige la deriva?</td><td>Celdas montadas sobre soporte.</td><td>Factor de escala −22.43 (≈ 22,400 cuentas/kg), ruido de ±3–5 g y regreso a cero.</td><td>La báscula ya sirve para porciones en gramos.</td></tr>
+                  <tr><td>P3</td><td>¿Se puede mejorar la calibración con varios pesos?</td><td>Calibración multipunto por mínimos cuadrados.</td><td>Factor final de −24.04.</td><td>Recalibrar con el contenedor final montado.</td></tr>
+                  <tr><td>P4</td><td>¿El firmware coordina báscula, motor y LEDs?</td><td>Prueba de estados con umbrales de peso.</td><td>&lt; 100 g: LED rojo y motor apagado; 100–2,000 g: azul y motor encendido; &gt; 2,000 g: verde.</td><td>La lógica de estados funciona; falta ligarla a la porción calculada.</td></tr>
+                  <tr><td>P5</td><td>¿El sinfín impreso mueve las croquetas sin atascarse?</td><td>Tornillo sinfín en PLA (32 g).</td><td><!--PENDIENTE: foto y resultado-->PENDIENTE</td><td>PENDIENTE</td></tr>
+                  <tr><td>P6</td><td>¿La carcasa de acero es estable y fácil de limpiar?</td><td>Caja de acero inoxidable 430, cortada y doblada.</td><td><!--PENDIENTE: foto y resultado-->PENDIENTE</td><td>PENDIENTE</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <!--Imágenes: fotos de cada prototipo (P1 a P6) para la línea de tiempo-->
+            </div>
+
+            <!-- Manufactura -->
+            <div id="tab-manufactura" class="tab-content">
+              <h3>Manufactura, DFM y circularidad</h3>
+              <p><strong>Decisión:</strong> el costo físico del prototipo es ≈ <strong>$2,999</strong> (materiales $2,619 + máquinas $120 + ensamble $260). La carcasa de acero inoxidable es el 49% de los materiales.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Componente</th><th>Especificación</th><th>Precio (MXN)</th><th>Origen</th></tr></thead>
+                <tbody>
+                  <tr><td>Celdas de carga</td><td>4 × 50 kg, medio puente</td><td>$88</td><td>Real</td></tr>
+                  <tr><td>Módulo HX711</td><td>Amplificador de las celdas</td><td>$23</td><td>Real</td></tr>
+                  <tr><td>Motor</td><td>JGA25-370, 12 V</td><td>$220</td><td>Estimado</td></tr>
+                  <tr><td>Puente H</td><td>L298N</td><td>$65</td><td>Estimado</td></tr>
+                  <tr><td>Tornillo sinfín</td><td>PLA, 32 g</td><td>$13</td><td>Estimado</td></tr>
+                  <tr><td>Controlador</td><td>XIAO ESP32-S3</td><td>$260</td><td>Estimado</td></tr>
+                  <tr><td>Pasivos y conectores</td><td>3 LEDs, resistencias, capacitor 470 µF, diodo 1N5819, headers</td><td>$45</td><td>Estimado</td></tr>
+                  <tr><td>Placa y cableado</td><td>FR1, estaño, 1.5 m de cable</td><td>$58</td><td>Estaño real; resto estimado</td></tr>
+                  <tr><td>Fuente de alimentación</td><td>12 V</td><td>$212</td><td>Real</td></tr>
+                  <tr><td>Regulador</td><td>LM2596, 12 a 5 V</td><td>$35</td><td>Estimado</td></tr>
+                  <tr><td>Carcasa</td><td>Acero inoxidable 430 cal. 18, ≈ 0.97 m² con merma</td><td>$970</td><td>Estimado</td></tr>
+                  <tr><td>Corte y doblez</td><td>Servicio de lámina</td><td>$300</td><td>Estimado</td></tr>
+                  <tr><td>Tornillería</td><td>M3 y M4 con tuercas</td><td>$60</td><td>Real</td></tr>
+                  <tr><td>Báscula colgante</td><td>Para pesar al perro con el arnés</td><td>$150</td><td>Real</td></tr>
+                  <tr><td>Arnés</td><td>Ajustable, con aro superior</td><td>$120</td><td>Real</td></tr>
+                  <tr><td colspan="2"><strong>Total de materiales</strong></td><td><strong>$2,619</strong></td><td></td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>DFM:</strong> a 100 unidades, con 10% de descuento por volumen, el costo puesto en casa del cliente queda en ≈ $3,520 con el precio de $3,290. Cambiar la carcasa de acero por PETG (≈ $340) lo bajaría a ≈ $2,642, por debajo del precio de venta.</p>
+              <p><strong>Circularidad:</strong> la carcasa de acero inoxidable es reciclable y durable; la electrónica va en una placa separable para repararla o reciclarla; el sinfín de PLA se puede reimprimir si se desgasta; las piezas van unidas con tornillos, no con pegamento, para desarmar el comedero.</p>
+              <p><strong>Cómo reproducir una unidad:</strong> 1) imprimir el sinfín, 2) fresar y soldar la placa, 3) cortar y doblar la lámina, 4) montar las celdas sobre su soporte, 5) ensamblar con tornillería, 6) cargar el firmware y calibrar la báscula. Archivos en la sección Files.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 6 · NEGOCIO Y FINANZAS  (guía: secciones 13, 14, 15 y 16)
+        ════════════════════════════════════════════════════════ -->
+        <section id="negocio" class="week-section">
+          <h2>Negocio y finanzas</h2>
+          <p style="font-size: 0.9em; color: #666;">Versión 2, semana 9 · Costos actualizados con el prototipo construido.</p>
+
+          <div class="tabs-container">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="openTab(event, 'tab-blueprint')">Business Blueprint</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-costos')">Costos y precio</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-gtm')">Go-to-market</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-regulacion')">Regulación</button>
+            </div>
+
+            <!-- Blueprint -->
+            <div id="tab-blueprint" class="tab-content active">
+              <h3>Modelo de negocio en una vista</h3>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 20px 0;">
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Clientes</h4><p>Familias con un perro con sobrepeso o con prescripción veterinaria de peso.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Propuesta de valor</h4><p>Que el peso del perro deje de ser una preocupación: la porción correcta, en gramos, todos los días.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Oferta</h4><p>Comedero que pesa cada porción + arnés con báscula para pesar al perro + app con IA que calcula la porción.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Ingresos y precio</h4><p>Hardware a $3,290 casi a costo + suscripción de $149 al mes, que es donde está el margen.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Canales</h4><p>Venta directa por la landing y venta por veterinarias que recomiendan y distribuyen el producto.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Costos</h4><p>Materiales (la carcasa pesa 49%), envío, NOM-208, adquisición de clientes, nube, IA y costos fijos de operación.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Socios</h4><p>Veterinarias, proveedores de electrónica y lámina, Fab Lab y el proveedor del modelo de IA.</p></div>
+                <div class="notes-container" style="background-color: #caf0f8; border-left: 5px solid #0096c7; padding: 15px;"><h4 style="margin-top:0;">Equipo y recursos</h4><p>Fundadora con perfil de negocio y fabricación digital; laboratorio con impresión 3D y fresadora.</p></div>
+              </div>
+              <p><strong>Benchmarking:</strong> los competidores directos venden el hardware como entrada y cobran una suscripción opcional por la app. Wooffi usa el mismo modelo, pero la suscripción es la que calcula la porción. Detalle en la <a href="assignments/weeks/w07/week7.html">semana 7</a>.</p>
+              <p><strong>Desafío del modelo:</strong> que el cliente pague cada mes por la IA; si no se suscribe, el hardware no deja margen.</p>
+            </div>
+
+            <!-- Costos y precio -->
+            <div id="tab-costos" class="tab-content">
+              <h3>Costos, precio y viabilidad financiera</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Concepto</th><th>Valor</th><th>Nota</th></tr></thead>
+                <tbody>
+                  <tr><td>Costo CREAR por unidad (100 u.)</td><td>$4,155</td><td>Incluye $1,156 del desarrollo prorrateado entre 100 unidades.</td></tr>
+                  <tr><td>Costo DISTRIBUIR por unidad (100 u.)</td><td>$1,980</td><td>Incluye CAC de $900 y la NOM-208 prorrateada ($267).</td></tr>
+                  <tr><td>Costo del hardware puesto en casa (100 u.)</td><td>$3,520</td><td>Materiales (con arnés y báscula), máquinas, ensamble, empaque, envío, cobro y garantía.</td></tr>
+                  <tr><td>Precio del hardware</td><td>$3,290</td><td>Sube $300 para absorber el arnés y la báscula; se subsidian $230 por unidad.</td></tr>
+                  <tr><td>Precio mínimo si nadie se suscribe</td><td>$3,529</td><td>Precio en el que el comedero no pierde dinero por sí solo.</td></tr>
+                  <tr><td>Precio para pagar también el CAC sin la app</td><td>$4,463</td><td>Por arriba de casi toda la competencia: por eso el margen tiene que venir de la suscripción.</td></tr>
+                  <tr><td>Costo de la IA por usuario</td><td>$0.21 al mes</td><td>Estimado: ≈ 650 tokens de entrada y 150 de salida, 4 cálculos al mes con Sonnet 5.5.</td></tr>
+                  <tr><td>Precio de la suscripción</td><td>$149 al mes</td><td>Piso con 40% de margen: ≈ $39.</td></tr>
+                  <tr><td>Contribución mensual por suscriptor</td><td>$130.43</td><td>$149 − IA $0.21 − nube $10 − cobro $8.36.</td></tr>
+                  <tr><td>Punto de equilibrio de la inversión inicial</td><td>≈ 97 clientes</td><td>Inversión en efectivo de $37,743 ÷ ($1,522 de LTV − $1,130 de inversión por cliente).</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>Prompt que corre en la app:</strong> "En base al alimento [nombre del alimento registrado] y sus especificaciones nutrimentales, calcula los gramos de croquetas que un perro de raza [raza] que actualmente pesa [último peso registrado] siendo su peso ideal [peso ideal según la raza] debería consumir para llegar a su peso ideal."</p>
+              <p><strong>Qué cambió:</strong> la IA pasa de $4.80 a $0.21 al mes porque el cálculo se hace cuando cambia el peso y no en cada comida. El costo de materiales sube de $1,472 a $2,619 por la carcasa de acero y por el arnés con báscula.</p>
+              <h4>Costos fijos de operación (al mes, al producir en un taller propio)</h4>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Concepto</th><th>MXN al mes</th><th>Origen</th></tr></thead>
+                <tbody>
+                  <tr><td>Salario de la fundadora (160 h × $130)</td><td>$20,800</td><td>Tarifa de la semana 7</td></tr>
+                  <tr><td>Cargas sociales e IMSS (≈ 30% de salarios)</td><td>$8,040</td><td>Supuesto</td></tr>
+                  <tr><td>Renta de un taller pequeño</td><td>$6,000</td><td>Supuesto</td></tr>
+                  <tr><td>Técnico de ensamble de medio tiempo</td><td>$6,000</td><td>Supuesto</td></tr>
+                  <tr><td>Contador externo</td><td>$1,500</td><td>Supuesto</td></tr>
+                  <tr><td>Marketing fijo (contenido en redes)</td><td>$1,500</td><td>Supuesto</td></tr>
+                  <tr><td>Luz (CFE, tarifa comercial con impresoras y fresadora)</td><td>$900</td><td>Supuesto</td></tr>
+                  <tr><td>Internet y telefonía</td><td>$650</td><td>Supuesto</td></tr>
+                  <tr><td>Depreciación de impresora 3D y herramientas</td><td>$650</td><td>Supuesto</td></tr>
+                  <tr><td>Software y licencias (Figma, nube base, dominio)</td><td>$600</td><td>Supuesto</td></tr>
+                  <tr><td>Seguro de responsabilidad civil</td><td>$500</td><td>Supuesto</td></tr>
+                  <tr><td>Mantenimiento de máquinas</td><td>$500</td><td>Supuesto</td></tr>
+                  <tr><td>Limpieza, papelería y consumibles</td><td>$300</td><td>Supuesto</td></tr>
+                  <tr><td>Agua</td><td>$200</td><td>Supuesto</td></tr>
+                  <tr><td>Cuenta de Apple Developer ($99 USD al año)</td><td>$153</td><td>Semana 7</td></tr>
+                  <tr><td colspan="1"><strong>Total</strong></td><td><strong>$48,293</strong></td><td></td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>Lectura:</strong> para cubrir solo los costos fijos se necesitan ≈ <strong>370 suscriptores activos</strong> ($48,293 ÷ $130.43). Durante el piloto estos costos casi no existen porque se usa el Fab Lab; aparecen al pasar a producción.</p>
+              <p><strong>Qué falta:</strong> medir los tokens con el prompt real y cotizar los componentes estimados. VPN y flujo de caja de la <a href="assignments/weeks/w07/week7.html">semana 7</a>, por actualizar con estos costos. Modelo con fórmulas en el anexo E.</p>
+            </div>
+
+            <!-- Go-to-market -->
+            <div id="tab-gtm" class="tab-content">
+              <h3>Go-to-market y economía unitaria</h3>
+              <p><strong>Cliente número 1:</strong> una familia cuyo perro ya recibió un diagnóstico por sobrepeso (como Hobi, Akita de 8 años con displasia de cadera) y que hoy pesa cada porción en una báscula de cocina porque el veterinario se lo ordenó.</p>
+              <p><strong>Canales:</strong> venta directa por la landing y venta por veterinarias que recomiendan y distribuyen el producto. <strong>Piloto:</strong> 20 clientes con 3 veterinarias de Puebla durante 90 días.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Indicador</th><th>Valor</th><th>Medido o supuesto</th></tr></thead>
+                <tbody>
+                  <tr><td>CAC (combinado)</td><td>$900</td><td>Supuesto: landing ≈ $830 (clic a $5, 4% deja datos, 15% compra) y veterinarias ≈ $960 (15% de comisión, visitas y unidad demo)</td></tr>
+                  <tr><td>% de compradores que se suscribe</td><td>70%</td><td>Supuesto</td></tr>
+                  <tr><td>Churn mensual</td><td>6%</td><td>Supuesto (suscripciones de consumo: 5–8%)</td></tr>
+                  <tr><td>Vida media</td><td>16.7 meses</td><td>1 ÷ churn</td></tr>
+                  <tr><td>LTV por comprador</td><td>$1,522</td><td>$130.43 × 70% × 16.7 meses</td></tr>
+                  <tr><td>Inversión por cliente</td><td>$1,130</td><td>CAC $900 + subsidio del hardware $230</td></tr>
+                  <tr><td><strong>LTV ÷ inversión</strong></td><td><strong>1.35</strong></td><td>Meta ≥ 3: no cumple</td></tr>
+                  <tr><td><strong>Payback</strong></td><td><strong>12.4 meses</strong></td><td>Meta &lt; 12: no cumple</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <h4>Sensibilidad (cada insumo ±25%)</h4>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Cambio</th><th>LTV ÷ inversión</th><th>Payback</th></tr></thead>
+                <tbody>
+                  <tr><td>Caso base</td><td>1.35</td><td>12.4 meses</td></tr>
+                  <tr><td>Churn baja a 4.5%</td><td>1.79</td><td>12.4 meses</td></tr>
+                  <tr><td>Suscripción sube a $186</td><td>1.72</td><td>9.7 meses</td></tr>
+                  <tr><td>Se suscribe 87.5%</td><td>1.68</td><td>9.9 meses</td></tr>
+                  <tr><td>CAC baja a $675</td><td>1.68</td><td>9.9 meses</td></tr>
+                  <tr><td>CAC sube a $1,125</td><td>1.12</td><td>14.8 meses</td></tr>
+                  <tr><td>Churn sube a 7.5%</td><td>1.08</td><td>12.4 meses</td></tr>
+                  <tr><td>Se suscribe 52.5%</td><td>1.01</td><td>16.5 meses</td></tr>
+                  <tr><td>Suscripción baja a $112</td><td>0.98</td><td>17.1 meses</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <h4>Palancas</h4>
+              <ul>
+                <li><strong>A. Veterinarias como referencia:</strong> que recomienden Wooffi en consulta baja el CAC a ≈ $500 → LTV ÷ inversión de 2.08.</li>
+                <li><strong>B. Plan anual o paquete hardware + suscripción:</strong> churn de 4% y 90% suscritos → 2.60.</li>
+                <li><strong>A + B:</strong> <strong>4.02</strong> y payback de 6.2 meses. Cumple la regla.</li>
+                <li><strong>C. Carcasa de PETG en lugar de acero:</strong> el hardware deja ≈ $648 de ganancia por unidad y el cliente se paga en ≈ 3 meses.</li>
+              </ul>
+              <p><strong>Lectura:</strong> con los supuestos actuales el modelo no cierra. Lo que tendría que ser verdad es que las veterinarias recomienden el producto y que el cliente se quede más de 2 años; eso es lo que medirá el piloto.</p>
+            </div>
+
+            <!-- Regulación -->
+            <div id="tab-regulacion" class="tab-content">
+              <h3>Regulación y aspectos legales</h3>
+              <p>VERIFICADO = confirmado en una fuente; POR VERIFICAR = falta consultarlo en la fuente oficial.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Tema</th><th>¿Aplica?</th><th>Qué se necesita</th><th>Dónde verificar</th><th>Estatus</th></tr></thead>
+                <tbody>
+                  <tr><td>Radio y homologación</td><td>Sí (WiFi del ESP32-S3)</td><td>Certificado de homologación; confirmar si el certificado del módulo XIAO basta o si se requiere NOM-208 del producto completo ($26,680 en laboratorio).</td><td>CRT (antes IFT), ANCE, NYCE</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Datos personales</td><td>Sí (contacto y datos del perro en la app)</td><td>Aviso de privacidad conforme a la ley en vigor desde el 21 de marzo de 2025.</td><td>LFPDPPP 2025, Secretaría Anticorrupción y Buen Gobierno</td><td>VERIFICADO (cambio de ley); aviso POR REDACTAR</td></tr>
+                  <tr><td>Seguridad eléctrica</td><td>Sí (fuente de 12 V a la red)</td><td>Usar una fuente con certificado NOM.</td><td>Organismos de certificación</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Etiquetado</td><td>Sí</td><td>Información comercial en español: fabricante, datos eléctricos, instrucciones y garantía.</td><td>Directorio de NOM</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Baterías</td><td>No</td><td>La versión final no usa baterías.</td><td>—</td><td>No aplica</td></tr>
+                  <tr><td>Contacto con alimento</td><td>Sí</td><td>Confirmar que el acero inoxidable 430 y el PLA del sinfín son aptos para contacto con alimento seco.</td><td>Ficha técnica de cada material</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Licencias de software e IA</td><td>Sí</td><td>Revisar la licencia de las librerías del firmware (HX711) y los términos comerciales de la API de IA.</td><td>Repositorio de cada librería y términos de la API</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Términos de venta</td><td>Sí</td><td>Términos de servicio, garantía y política de devolución.</td><td>Ley Federal de Protección al Consumidor, PROFECO</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Economía circular</td><td>Sí</td><td>Plan de fin de vida del producto y de la electrónica.</td><td>Ley General de Economía Circular</td><td>POR VERIFICAR</td></tr>
+                  <tr><td>Exportación</td><td>No por ahora</td><td>Solo se venderá en México.</td><td>—</td><td>No aplica</td></tr>
+                  <tr><td>Marca</td><td>Sí</td><td>Registrar "Wooffi" en las clases 9 y 11.</td><td>IMPI</td><td>Sin registrar</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>Para un piloto de 5 a 10 unidades:</strong> aviso de privacidad, términos básicos y fuente certificada. <strong>Antes de vender a un tercero:</strong> homologación, etiquetado, garantía y registro de marca.</p>
+              <p>Fuente del cambio de ley y de autoridad: <a href="https://aristarco.github.io/Proyectos4/semana9/" target="_blank">Proyectos 4, semana 9</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 7 · VALIDACIÓN Y LANZAMIENTO  (guía: secciones 18, 19 y 20)
+        ════════════════════════════════════════════════════════ -->
+        <section id="validacion" class="week-section">
+          <h2>Validación y lanzamiento</h2>
+
+          <div class="tabs-container">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="openTab(event, 'tab-pruebas')">Pruebas con usuarios</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-landing')">Landing page</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-pitch')">Pitch y demo</button>
+            </div>
+
+            <!-- Pruebas con usuarios -->
+            <div id="tab-pruebas" class="tab-content active">
+              <h3>Pruebas con usuarios</h3>
+              <p><strong>Protocolo de 30 minutos</strong> con 5 personas: 3 dueños de perros con sobrepeso y 2 integrantes de otros equipos.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Minuto</th><th>Tarea</th><th>Qué se observa</th></tr></thead>
+                <tbody>
+                  <tr><td>0–3</td><td>Introducción: "estamos probando el producto, no a usted; piense en voz alta".</td><td>—</td></tr>
+                  <tr><td>3–10</td><td>Tarea 1: llenar el contenedor y conectar el comedero.</td><td>¿Lo logra sin ayuda? Tiempo y dudas.</td></tr>
+                  <tr><td>10–20</td><td>Tarea 2: registrar a su perro en la app y entender la porción y los LEDs.</td><td>¿Entiende qué hace el sistema y qué significa cada luz?</td></tr>
+                  <tr><td>20–25</td><td>Tarea 3: encontrar el precio y dejar su pre-registro en la landing.</td><td>¿Completa el CTA?</td></tr>
+                  <tr><td>25–30</td><td>Entrevista de cierre.</td><td>Qué esperaba, qué le costó, cuánto pagaría y a quién lo recomendaría.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <h4>Resultados por tarea</h4>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Tarea</th><th>Éxito sin ayuda</th><th>Tiempo mediano</th><th>SEQ promedio (1–7)</th></tr></thead>
+                <tbody>
+                  <tr><td>1. Llenar y conectar</td><td>PENDIENTE</td><td>PENDIENTE</td><td>PENDIENTE</td></tr>
+                  <tr><td>2. Registrar al perro e interpretar</td><td>PENDIENTE</td><td>PENDIENTE</td><td>PENDIENTE</td></tr>
+                  <tr><td>3. Pre-registro en la landing</td><td>PENDIENTE</td><td>PENDIENTE</td><td>PENDIENTE</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <h4>Hipótesis que pondrán a prueba las sesiones</h4>
+              <ul>
+                <li>HIPÓTESIS: el significado del LED rojo y del azul no se entiende sin explicación (riesgo mayor).</li>
+                <li>HIPÓTESIS: llenar el contenedor de 845 mm de alto es incómodo para personas de baja estatura.</li>
+                <li>HIPÓTESIS: el usuario no sabe el peso ideal de su perro y necesita que la app lo proponga.</li>
+                <li>HIPÓTESIS: el precio de $3,290 genera más objeción que la suscripción de $149.</li>
+                <li>HIPÓTESIS: el dueño puede ponerle el arnés a su perro y pesarlo sin ayuda.</li>
+              </ul>
+              <!--PENDIENTE: hallazgos por severidad con citas, cambios hechos y señal de negocio (compromisos reales vs. opiniones)-->
+              <div class="notes-container" style="background-color: #fff3cd; border-left: 5px solid #ffb703; padding: 15px;">
+                <p style="margin: 0;">Hallazgos por severidad, cambios hechos y señal de negocio: PENDIENTE, se llenan con las 5 sesiones.</p>
+              </div>
+            </div>
+
+            <!-- Landing -->
+            <div id="tab-landing" class="tab-content">
+              <h3>Landing page</h3>
+              <p><strong>URL:</strong> <!--Pendiente: pegar URL publicada-->PENDIENTE</p>
+              <p><strong>Métricas:</strong> visitas PENDIENTE · clics en el CTA PENDIENTE · pre-registros PENDIENTE</p>
+              <h4>Prompt con el que se construye (Figma)</h4>
+              <div class="prompt-box">
+                <p>Diseña una landing page de una sola página, en español y responsiva (primero móvil), para Wooffi, un comedero inteligente para perros. Objetivo único: que un dueño de perro deje su nombre y teléfono en un pre-registro.</p>
+                <p>Estilo: limpio y cálido, colores azul claro (#caf0f8), azul (#0096c7) y blanco; tipografía redondeada; fotos reales de perros en casa.</p>
+                <p>Secciones en este orden:</p>
+                <p>1. Encabezado: logo de Wooffi. Headline: "Calidad de vida para tu compañero de vida". Subtítulo: "Que su peso deje de ser una preocupación en casa." Botón "Quiero ser de los primeros".</p>
+                <p>2. Visual principal: el comedero (torre de acero inoxidable con un plato al frente) en una cocina, con un perro junto a él.</p>
+                <p>3. Tres beneficios con ícono: "La porción exacta, en gramos, todos los días"; "Sabes que ya comió, sin preguntar en casa"; "La dieta del veterinario se cumple sola".</p>
+                <p>4. Cómo funciona en 3 pasos: pesas a tu perro con el arnés y la báscula incluidos y lo registras en la app; la IA calcula su porción; Wooffi la sirve y la pesa.</p>
+                <p>5. Espacio para un video de 30 segundos del comedero funcionando.</p>
+                <p>6. Evidencia: cita de una entrevista: "Al principio era casi imposible coordinarnos... terminaban alimentándola dos veces."</p>
+                <p>7. Precio visible: "Comedero con arnés y báscula $3,290 + app con IA $149 al mes".</p>
+                <p>8. Formulario de pre-registro con nombre, teléfono y peso de su perro, y un solo botón "Apartar mi lugar en el piloto".</p>
+                <p>9. Pie de página con enlace al aviso de privacidad.</p>
+                <p>No incluyas menú de navegación, enlaces a otras páginas ni más de un llamado a la acción.</p>
+              </div>
+              <p><strong>Metadatos:</strong> título "Wooffi · La porción exacta para tu perro"; descripción "Comedero que pesa cada porción y una app con IA que la calcula según el peso de tu perro."; imagen Open Graph con el render del comedero.</p>
+            </div>
+
+            <!-- Pitch y demo -->
+            <div id="tab-pitch" class="tab-content">
+              <h3>Guion del pitch de 3 minutos</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Parte</th><th>Guion</th></tr></thead>
+                <tbody>
+                  <tr><td>Impacto y problema (35 s)</td><td>Hobi es una Akita de 8 años. Durante años comió "a ojo", servida por quien se acordara primero, y a veces dos veces el mismo día. Hace un mes el veterinario le diagnosticó displasia de cadera agravada por el sobrepeso, y por su edad ya no la pueden operar. Hoy su familia pesa cada porción en una báscula de cocina. Más de un tercio de los perros en México tiene sobrepeso.</td></tr>
+                  <tr><td>Solución y por qué nosotros (35 s)</td><td>Wooffi es un comedero que sirve la porción exacta en gramos. Pesas a tu perro con el arnés que incluimos, lo registras en la app, la inteligencia artificial calcula cuánto debe comer según su peso actual y su peso ideal, y el comedero la pesa mientras la sirve. Los comederos de hoy repiten un horario; Wooffi cumple una dieta. En la demostración lo verán servir y detenerse solo.</td></tr>
+                  <tr><td>Mercado y modelo (35 s)</td><td>En México, 6.5 millones de hogares tienen un perro con sobrepeso, y 1.2 millones pueden pagar una solución como la nuestra. Vendemos el comedero en 3,290 pesos, casi a costo, y ganamos con la app: 149 pesos al mes. Cada suscriptor nos deja 130 pesos mensuales después de la nube y la inteligencia artificial.</td></tr>
+                  <tr><td>Tracción (35 s)</td><td>Entrevisté a 15 dueños de perros. Lo que más pidieron fue que sirva la cantidad correcta y a su hora. Ya tenemos un prototipo que pesa la porción con una precisión de 3 a 5 gramos. Seré honesta: hoy cada cliente nos deja 1.35 veces lo que cuesta conseguirlo, y la meta es 3. Sabemos qué lo mueve: veterinarias que nos recomienden y clientes que se queden más tiempo.</td></tr>
+                  <tr><td>Equipo (15 s)</td><td>Soy Daniela Barranco, ingeniera de negocios. Diseñé, fabriqué y programé este prototipo, y calculé cada número que les acabo de mostrar.</td></tr>
+                  <tr><td>Ask y cierre (25 s)</td><td>Pedimos acceso a tres veterinarias de Puebla para un piloto de 20 familias durante 90 días. Ahí mediremos lo que nos falta saber: cuánto cuesta conseguir un cliente y cuántos se quedan. Hobi no necesita más comida. Necesita la porción correcta.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p style="font-size: 0.9em; color: #666;">≈ 320 palabras, unos 2 minutos 25 segundos a 130 palabras por minuto (la meta es de 330 a 360, así que cabe una frase más). PENDIENTE de evidencia: el SAM (2 filtros supuestos) y el CAC.</p>
+
+              <h3>Guion de la demo de 7 minutos</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Tiempo</th><th>Qué se hace y se dice</th><th>Plan B</th></tr></thead>
+                <tbody>
+                  <tr><td>0:00–0:45</td><td>Contexto: "Hobi come a ojo. Les voy a mostrar el camino completo: registrar, calcular, servir y comprar."</td><td>Foto del comedero en una casa</td></tr>
+                  <tr><td>0:45–3:15</td><td>Se registra un perro en la app; la IA devuelve los gramos; el comedero gira el sinfín, la báscula cuenta los gramos y se detiene sola. LED verde. Se pesa el plato en una báscula aparte frente al jurado.</td><td>Video de respaldo de este tramo y porción precargada en la XIAO</td></tr>
+                  <tr><td>3:15–4:45</td><td>Evento en vivo: se cambia el peso del perro en la app y la porción se recalcula; el siguiente dispensado sirve la nueva cantidad.</td><td>Respuesta de la IA guardada de antemano</td></tr>
+                  <tr><td>4:45–5:45</td><td>Fallo manejado: se apaga el hotspot; el LED azul avisa y el comedero dispensa igual la última porción guardada. Se bloquea el sinfín: LED rojo y rutina antiatasco.</td><td>Video de la prueba sin conexión</td></tr>
+                  <tr><td>5:45–6:30</td><td>La compra: QR a la landing, precio visible y pre-registro en vivo.</td><td>Captura de la landing</td></tr>
+                  <tr><td>6:30–7:00</td><td>Cierre: qué funciona hoy, qué falta y el piloto de 20 familias.</td><td>Solo voz</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+              <h3>Preguntas difíciles de inversionista</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th><th>Sección que la sostiene</th></tr></thead>
+                <tbody>
+                  <tr><td>¿Cuánto cuesta fabricar una unidad y cómo lo sabes?</td><td>$2,999 de costo físico ($2,619 de materiales, con arnés y báscula), con los precios reales de mis compras y estimados marcados.</td><td>Producto · Manufactura y BOM</td></tr>
+                  <tr><td>¿Por qué no lo hace un competidor?</td><td>Los comederos actuales programan horarios; ninguno calcula la porción con el peso del perro ni la pesa al servir.</td><td>Oportunidad y mercado</td></tr>
+                  <tr><td>¿Qué pasa si sube el precio de la API de IA?</td><td>La IA cuesta $0.21 al mes por usuario; aunque subiera 10 veces, seguiría por debajo de $3.</td><td>Negocio · Costos y precio</td></tr>
+                  <tr><td>¿Cuántos clientes necesitas para no perder dinero?</td><td>≈ 97 clientes para recuperar la inversión inicial y ≈ 370 suscriptores activos para cubrir los costos fijos de un taller propio.</td><td>Negocio · Costos y precio</td></tr>
+                  <tr><td>¿Qué necesitas para vender legalmente?</td><td>Homologación del WiFi, aviso de privacidad, etiquetado, garantía y registro de marca.</td><td>Negocio · Regulación</td></tr>
+                  <tr><td>¿Qué hace que un cliente no cancele?</td><td>Que vea en la app cómo baja el peso de su perro y que el veterinario le dé seguimiento con esos datos.</td><td>Negocio · Go-to-market</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════════════════════════════════════════════
+             SECTION 8 · IA Y CIERRE  (guía: secciones 21 y 22)
+        ════════════════════════════════════════════════════════ -->
+        <section id="cierre" class="week-section">
+          <h2>Uso de IA y cierre</h2>
+
+          <div class="tabs-container">
+            <div class="tab-buttons">
+              <button class="tab-btn active" onclick="openTab(event, 'tab-ia')">Uso de IA</button>
+              <button class="tab-btn" onclick="openTab(event, 'tab-reflexion')">Reflexión y siguientes pasos</button>
+            </div>
+
+            <!-- Uso de IA -->
+            <div id="tab-ia" class="tab-content active">
+              <h3>IA en el proceso</h3>
+              <p>Los prompts que más cambiaron el proyecto fueron los de la <a href="assignments/weeks/w02/week2.html">semana 2, Búsqueda y Validación de Oportunidades</a>, porque le dieron forma a la idea.</p>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>#</th><th>Prompt</th><th>Qué se pidió</th><th>Qué cambió en el proyecto</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Modo Explorador (Perplexity)</td><td>Buscar oportunidades en el sector de mascotas.</td><td>De 4 oportunidades, la obesidad canina ganó por tamaño de mercado y viabilidad técnica.</td></tr>
+                  <tr><td>2</td><td>Construir insight (Claude)</td><td>Convertir la oportunidad en un insight.</td><td>Se eligió el control de alimentación sobre la ansiedad por separación.</td></tr>
+                  <tr><td>3</td><td>Verificar los números (Perplexity)</td><td>Revisar cada cifra contra fuentes.</td><td>El 35–42% de sobrepeso quedó verificado; la disposición a pagar quedó como hipótesis.</td></tr>
+                  <tr><td>4</td><td>Pain-Gain Map, segunda ronda (Claude)</td><td>Ampliar y cuestionar el mapa hecho a mano.</td><td>Apareció el cruce "sobrealimentación no detectada" × "certeza de la porción correcta".</td></tr>
+                  <tr><td>5</td><td>Suicidio creativo (Perplexity y Claude)</td><td>Atacar la idea y mapear sus hipótesis.</td><td>Salieron las hipótesis que se probaron en las entrevistas de la semana 4.</td></tr>
+                </tbody>
+              </table>
+              </div>
+              <p><strong>Un caso donde la IA se equivocó:</strong> al planear el producto, la IA puso como requerimientos centrales pesar al perro en cada comida y coordinar a varios cuidadores (PDS F-02, F-05 y F-06). Al construir, la báscula del perro se descartó por tiempo y costo, y las entrevistas mostraron que el problema de fondo es la porción. Corregí el diseño y el problema principal.</p>
+
+              <h3>IA en el producto</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+                <tbody>
+                  <tr><td>¿Qué hace?</td><td>Calcula los gramos por comida para llevar al perro a su peso ideal.</td></tr>
+                  <tr><td>¿Dónde corre?</td><td>En la nube (Claude), llamada desde la app.</td></tr>
+                  <tr><td>¿Qué recibe?</td><td>Alimento y sus datos nutrimentales, raza, peso actual y peso ideal.</td></tr>
+                  <tr><td>¿Qué devuelve?</td><td>Los gramos por comida y una nota breve para el dueño.</td></tr>
+                  <tr><td>¿Cuánto cuesta?</td><td>≈ $0.21 al mes por perro (estimado; falta medir los tokens reales).</td></tr>
+                  <tr><td>¿Qué pasa si falla?</td><td>El comedero sigue sirviendo la última porción guardada y la app avisa que no pudo recalcular.</td></tr>
+                  <tr><td>¿Por qué sería peor sin IA?</td><td>La porción quedaría fija; con IA se ajusta a cada cambio de peso, raza y alimento sin que el dueño haga cuentas.</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+
+            <!-- Reflexión -->
+            <div id="tab-reflexion" class="tab-content">
+              <h3>Reflexión</h3>
+              <div class="notes-container" style="background-color: #fff3cd; border-left: 5px solid #ffb703; padding: 15px;">
+                <!--PENDIENTE: escribe aquí tu aprendizaje más importante del semestre (un párrafo, firmado), qué harías distinto y cuáles hipótesis siguen sin verificar-->
+                <p><strong>Aprendizaje más importante:</strong> PENDIENTE</p>
+                <p><strong>Qué haría distinto:</strong> PENDIENTE</p>
+                <p style="margin-bottom: 0;">— Daniela Barranco</p>
+              </div>
+              <h4>Hipótesis críticas sin verificar</h4>
+              <ul>
+                <li>Que los dueños pagan $149 al mes por la app.</li>
+                <li>Que las veterinarias recomiendan el producto.</li>
+                <li>Que el churn es de 6% o menos.</li>
+                <li>Que la porción calculada por la IA coincide con la que indicaría un veterinario.</li>
+              </ul>
+
+              <h3>Plan de 90 días</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Periodo</th><th>Qué se hace</th><th>Cómo se mide</th></tr></thead>
+                <tbody>
+                  <tr><td>Días 1–30</td><td>Terminar la app, publicar la landing, hacer las 5 pruebas con usuarios y validar el cálculo de la IA con un veterinario.</td><td>Pruebas aprobadas; diferencia de gramos entre la IA y el veterinario.</td></tr>
+                  <tr><td>Días 31–60</td><td>Fabricar 10 unidades, acordar con 3 veterinarias de Puebla y empezar el piloto.</td><td>Pre-registros, visitas a la landing y familias instaladas.</td></tr>
+                  <tr><td>Días 61–90</td><td>Operar el piloto con 20 familias y cobrar la suscripción.</td><td>CAC real, % que se suscribe, churn y cambio de peso de los perros.</td></tr>
+                </tbody>
+              </table>
+              </div>
+
+              <h3>Riesgos principales</h3>
+              <div style="overflow-x: auto;">
+              <table class="table table-bordered">
+                <thead class="table-dark"><tr><th>Riesgo</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+                <tbody>
+                  <tr><td>Nadie paga la suscripción</td><td>El hardware no deja margen y el negocio no cierra.</td><td>Ofrecer el paquete hardware + 12 meses y probar el precio en la landing.</td></tr>
+                  <tr><td>La carcasa de acero encarece el producto</td><td>Se subsidian $230 por unidad y el precio ya está arriba del techo de la competencia.</td><td>Evaluar PETG o lámina más delgada para la versión 2.</td></tr>
+                  <tr><td>Porción incorrecta de la IA</td><td>Riesgo para la salud del perro y para la marca.</td><td>Límites de gramos por raza y validación del veterinario.</td></tr>
+                  <tr><td>Atasco o falla de la báscula</td><td>El perro se queda sin comer.</td><td>Rutina antiatasco, LED rojo y aviso en la app.</td></tr>
+                  <tr><td>El dueño no pesa al perro</td><td>La IA calcula con un peso viejo.</td><td>La app recuerda el pesaje y pide la lectura de la báscula con el arnés.</td></tr>
+                  <tr><td>Costo de la NOM-208</td><td>$26,680 antes de vender.</td><td>Confirmar si el certificado del módulo XIAO reduce el trámite.</td></tr>
+                  <tr><td>Competidores con más capital</td><td>Copian la función de porción.</td><td>Proteger el cálculo como secreto industrial y crecer con veterinarias.</td></tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+<!-- ═══════════════════════════════════════════════════════
+            FILES · ANEXOS A–F
+        ════════════════════════════════════════════════════════ -->
+<!-- ===================== FILES ===================== -->
+        <section id="files" class="week-section">
+            <h2>Files y anexos</h2>
+            <div class="cards-container">
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo A</h3>
+                        <h2 style="color: #00b4d8;">BOM completo</h2>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">Lista de materiales con precios reales y estimados, y proveedores.</p>
+                        <!--Pendiente: subir el archivo y cambiar el enlace-->
+                        <a href="assignments/final/files/BOM_wooffi.xlsx" class="btn-read-more" style="background-color: #00b4d8; border: none; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Descargar</a>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo B</h3>
+                        <h2 style="color: #00b4d8;">Bitácora de entregables y prompts</h2>
+                        <ul class="specs-list" style="margin-bottom: 20px; text-align: left;">
+                            <li><strong>Semana 1:</strong> ideación con IA, SCAMPER y filtro de audacia.</li>
+                            <li><strong>Semana 2:</strong> Modo Explorador, insights, verificación de números, Pain-Gain Map, SCAMPER, remix, filtro DVN y suicidio creativo.</li>
+                            <li><strong>Semana 3:</strong> generación de nombres, búsqueda en el IMPI y vigilancia tecnológica (FTO).</li>
+                            <li><strong>Semana 4:</strong> entrevistas, segmentación, Bain, IDEO, competidores, Porter y Blue Ocean.</li>
+                            <li><strong>Semana 5:</strong> PDS y arquitectura del sistema.</li>
+                            <li><strong>Semana 6:</strong> tabla morfológica, analogías, 3 conceptos, renders y matriz de Pugh.</li>
+                            <li><strong>Semana 7:</strong> benchmarking, BOM, costo de la IA, ciclos de aprendizaje, D/F/S y modelo económico.</li>
+                        </ul>
+                        <!--Pendiente: enlace al repositorio con README y commits-->
+                        <a href="assignments.html" class="btn-read-more" style="background-color: #00b4d8; border: none; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Ver tareas semanales</a>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo C</h3>
+                        <h2 style="color: #00b4d8;">Archivos de diseño</h2>
+                        <ul class="specs-list" style="margin-bottom: 20px; text-align: left;">
+                            <li><strong>CAD:</strong> archivos de SolidWorks del sinfín y de la carcasa, con sus STL.</li>
+                            <li><strong>Electrónica:</strong> proyecto de KiCad con esquemático y placa.</li>
+                            <li><strong>Firmware:</strong> calibración de la báscula, calibración multipunto y prueba de estados.</li>
+                        </ul>
+                        <!--Pendiente: subir el zip y cambiar el enlace-->
+                        <a href="assignments/final/files/wooffi_files.zip" class="btn-read-more" style="background-color: #00b4d8; border: none; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Download Zip</a>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo D</h3>
+                        <h2 style="color: #00b4d8;">Datos crudos</h2>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">Las 15 entrevistas están en la sección Entrevistas. Las notas de las pruebas con usuarios: PENDIENTE.</p>
+                        <!--Pendiente: subir notas de las pruebas con usuarios-->
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo E</h3>
+                        <h2 style="color: #00b4d8;">Modelo financiero</h2>
+                        <p style="font-size: 0.9em; color: #666; margin-bottom: 10px;">Formato de costos CREAR y DISTRIBUIR, economía unitaria con sensibilidad, y TAM, SAM y SOM, con las fórmulas visibles.</p>
+                        <a href="assignments/final/files/Wooffi_costos_y_economia_unitaria.xlsx" class="btn-read-more" style="background-color: #00b4d8; border: none; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Descargar Excel</a>
+                    </div>
+                </div>
+
+                <div class="assignment-card">
+                    <div class="card-content">
+                        <h3>Anexo F</h3>
+                        <h2 style="color: #00b4d8;">Bibliografía y fuentes</h2>
+                        <ul class="specs-list" style="margin-bottom: 20px; text-align: left;">
+                            <li>INEGI. Encuesta Nacional de Bienestar Autorreportado (ENBIARE) 2025.</li>
+                            <li>INEGI. Censo de Población y Vivienda 2020.</li>
+                            <li>Aristarco. Proyectos 4, semanas 1 a 9.</li>
+                            <li>Fuentes por semana: ver cada tarea semanal.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- ===================== END: FILES ===================== -->
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (typeof initializeCarousel === 'function') {
+      initializeCarousel('slideshowParts');
+    }
+  });
+</script>
+
+      </div><!-- end week-main-content -->
+    </div><!-- end week-layout -->
+
+    <footer>
+        <p>
+            <a href="https://fabacademy.org/2026/labs/puebla/students/daniela-barranco/final-project.html">Automated Crystal Assembly System</a>
+            © 2026 by
+            <a href="https://fabacademy.org/2026/labs/puebla/students/daniela-barranco/about.html">Daniela Barranco de la Cerda</a>
+            is licensed under
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>
+            <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em; max-height: 1em; margin-left: .2em;">
+            <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em; max-height: 1em; margin-left: .2em;">
+            <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em; max-height: 1em; margin-left: .2em;">
+            <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em; max-height: 1em; margin-left: .2em;">
+        </p>
+        <p>Source code hosted at <a href="https://gitlab.fabcloud.org/academany/fabacademy/2026/labs/puebla/students/daniela-barranco" target="_blank">gitlab.fabcloud.org</a></p>
+    </footer>
+
+    <!-- ── Scripts ──────────────────────────────────────────── -->
+    <script>
+      /* ── Sidebar navigation ─────────────────────────────── */
+      function showProjectSection(sectionId) {
+        document.querySelectorAll('.week-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.week-link').forEach(l => l.classList.remove('active'));
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+      }
+
+      /* ── Tab switching ──────────────────────────────────── */
+      function openTab(evt, tabId) {
+        const container = evt.currentTarget.closest('.tabs-container');
+        container.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        evt.currentTarget.classList.add('active');
+      }
+    </script>
+
+    <script>
+      /* ── Carousel initialisation ────────────────────────── */
+      document.addEventListener('DOMContentLoaded', function () {
+        if (typeof initializeCarousel === 'function') {
+          initializeCarousel('slideshow1');
+          initializeCarousel('carouselRawMaterial');
+        }
+
+        /* Fallback carousel logic if slideshow.js uses data-target buttons */
+        document.querySelectorAll('.buttons-container button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-target');
+            if (!target) return;
+            const container = document.getElementById(target);
+            if (!container) return;
+            const slides = container.querySelectorAll('.slide');
+            let current = 0;
+            slides.forEach((s, i) => { if (s.style.display !== 'none' && s.offsetParent !== null) current = i; });
+            slides[current].style.display = 'none';
+            if (btn.classList.contains('next')) {
+              current = (current + 1) % slides.length;
+            } else {
+              current = (current - 1 + slides.length) % slides.length;
+            }
+            slides[current].style.display = 'block';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wooffi · La porción exacta para tu perro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Comedero que pesa cada porción y una app con IA que la calcula según el peso de tu perro.">
+<meta property="og:title" content="Wooffi · La porción exacta para tu perro">
+<meta property="og:description" content="Comedero que pesa cada porción y una app con IA que la calcula según el peso de tu perro.">
+<meta property="og:image" content="img/og-wooffi.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#176FB7">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+/* Una columna en celular; en escritorio el hero y las zonas de producto se parten en texto + imagen.
+   Paleta estricta de la app Wooffi. */
+:root{
+  --blue:#176FB7;      /* títulos, íconos, banda del formulario */
+  --orange:#F66F3A;    /* solo el botón del CTA y la etiqueta Pro */
+  --cream:#F4F0DD;     /* fondo general */
+  --brown:#996631;     /* texto secundario cálido */
+  --sky:#85B3CC;       /* fondos suaves, números de pasos */
+  --white:#FFFFFF;     /* solo interior de tarjetas */
+  --ink:#1E293B;       /* texto principal */
+
+  --line:color-mix(in srgb,var(--brown) 22%,transparent);
+  --sky-soft:color-mix(in srgb,var(--sky) 26%,var(--cream));
+  --blue-soft:color-mix(in srgb,var(--blue) 9%,var(--white));
+  --blue-deep:color-mix(in srgb,var(--blue) 82%,var(--ink));
+  --orange-deep:color-mix(in srgb,var(--orange) 86%,var(--ink));
+  --cream-deep:color-mix(in srgb,var(--cream) 88%,var(--brown));
+
+  --f-display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,monospace;
+
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(30,41,59,.06),0 10px 28px -14px rgba(30,41,59,.22);
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.015em;line-height:1.15}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.band{padding-block:72px}
+.eyebrow{font:600 12.5px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--brown)}
+.lead{font-size:18px;color:color-mix(in srgb,var(--ink) 80%,var(--brown));max-width:60ch}
+.sec-head{display:grid;gap:12px;max-width:680px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(28px,4.4vw,40px);color:var(--blue)}
+.ico{width:24px;height:24px;flex:none}
+
+/* ---------- CTA (único) ---------- */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;
+  background:var(--orange);color:var(--white);font:700 16px/1 var(--f-display);padding:17px 26px;border-radius:999px;
+  text-decoration:none;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--orange) 80%,transparent);
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.cta:hover{background:var(--orange-deep);transform:translateY(-2px)}
+.cta:active{transform:translateY(0)}
+.cta.sm{padding:11px 18px;font-size:14px}
+
+/* ---------- Encabezado ---------- */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--cream)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--cream) 90%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--blue-deep)}
+.brand img{width:42px;height:auto}
+.brand span{font:800 22px/1 var(--f-display);letter-spacing:-.02em}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:40px 64px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.hero-copy{display:grid;gap:20px;justify-items:start}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:600 13px/1.3 var(--f-body);color:var(--brown)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+.hero h1{font-size:clamp(38px,7.2vw,64px);color:var(--blue);letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--ink)}
+.hero .lead{font-size:19px}
+.cta-note{font-size:14px;color:var(--brown)}
+.hero-media{position:relative;min-width:0;margin-right:10px}
+.render{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);background:var(--white);aspect-ratio:4/3;max-width:100%}
+.render img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.phone{position:absolute;right:-4px;bottom:-36px;width:27%;max-width:150px;border-radius:22px;border:5px solid var(--ink);overflow:hidden;
+  box-shadow:0 18px 40px -16px rgba(30,41,59,.45);background:var(--ink)}
+.portion{position:absolute;left:14px;top:14px;background:var(--white);border-radius:var(--r-md);padding:10px 14px;box-shadow:var(--shadow);display:grid;gap:2px}
+.portion small{font-size:11.5px;color:var(--brown);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.portion b{font:500 26px/1 var(--f-mono);color:var(--blue)}
+.portion b .u{font-size:15px;color:var(--brown)}
+
+/* ---------- Problema ---------- */
+.problem{background:var(--blue);color:var(--white)}
+.problem .eyebrow{color:color-mix(in srgb,var(--sky) 60%,var(--white))}
+.problem h2{font-size:clamp(26px,4vw,36px);max-width:22ch}
+.stats{display:grid;gap:16px;margin-top:36px}
+.stat{border-top:1px solid color-mix(in srgb,var(--white) 30%,transparent);padding-top:18px;display:grid;gap:6px}
+.stat b{font:500 clamp(34px,5vw,46px)/1 var(--f-mono);letter-spacing:-.02em}
+.stat p{color:color-mix(in srgb,var(--white) 82%,var(--sky));max-width:34ch}
+.source{margin-top:28px;font-size:12.5px;color:color-mix(in srgb,var(--white) 65%,var(--sky))}
+
+/* ---------- Beneficios ---------- */
+.cards{display:grid;gap:16px}
+.card{background:var(--white);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start;
+  transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(30,41,59,.06),0 18px 36px -16px rgba(30,41,59,.28)}
+.card .badge{width:48px;height:48px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.card h3{font-size:19px}
+.card p{color:color-mix(in srgb,var(--ink) 78%,var(--brown));font-size:15.5px}
+
+/* ---------- Cómo funciona ---------- */
+.steps-band{background:var(--sky-soft)}
+.steps{display:grid;gap:16px;counter-reset:s}
+.step{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--cream);border-radius:var(--r-lg);padding:22px;border:1px solid var(--line)}
+.step .n{width:46px;height:46px;border-radius:50%;background:var(--sky);color:var(--white);display:grid;place-items:center;font:500 20px/1 var(--f-mono)}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:color-mix(in srgb,var(--ink) 78%,var(--brown));font-size:15.5px}
+
+/* ---------- Producto (comedero / Pro) ---------- */
+.split{display:grid;gap:36px;align-items:center}
+.split > *{min-width:0}
+.shot{justify-self:center;width:min(300px,78%);border-radius:30px;border:7px solid var(--ink);overflow:hidden;box-shadow:0 24px 50px -24px rgba(30,41,59,.5);background:var(--ink)}
+.list{display:grid;gap:12px;margin-top:22px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li svg{color:var(--blue);margin-top:2px}
+.price{margin-top:28px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:var(--white);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow)}
+.price .amt{font:500 clamp(30px,4.6vw,40px)/1 var(--f-mono);color:var(--ink);letter-spacing:-.02em}
+.price .per{font:500 16px var(--f-mono);color:var(--brown)}
+.price p{flex-basis:100%;font-size:14px;color:var(--brown)}
+
+.pro{background:var(--white)}
+.pill-pro{display:inline-flex;align-items:center;gap:6px;background:var(--orange);color:var(--white);font:700 12.5px/1 var(--f-display);padding:7px 12px;border-radius:999px;letter-spacing:.02em;justify-self:start}
+.pro .sec-head h2{color:var(--ink)}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:8px 56px}
+.why div{background:var(--cream);border-radius:var(--r-md);padding:18px;display:grid;gap:8px;align-content:start}
+.why svg{color:var(--blue);width:28px;height:28px}
+.why b{font-family:var(--f-display);font-size:16px}
+.why span{font-size:14px;color:color-mix(in srgb,var(--ink) 75%,var(--brown));line-height:1.45}
+
+.save{margin-top:64px;border-radius:28px;background:var(--cream);padding:32px 22px;display:grid;gap:24px}
+.save h3{font-size:clamp(22px,3.4vw,30px);color:var(--blue)}
+.save-grid{display:grid;gap:12px}
+.save-item{display:flex;gap:14px;align-items:flex-start;background:var(--white);border-radius:var(--r-md);padding:16px 18px}
+.save-item svg{color:var(--orange)}
+.save-item b{display:block;font-family:var(--f-display)}
+.save-item span{font-size:14.5px;color:color-mix(in srgb,var(--ink) 75%,var(--brown))}
+.save-item .mono{color:var(--brown);font-size:14px}
+.save .source{color:var(--brown);margin:0}
+
+.kit{margin-top:24px;display:grid;gap:18px;border:2px dashed color-mix(in srgb,var(--sky) 80%,transparent);border-radius:28px;padding:26px 22px;align-items:center}
+.kit .k-ico{width:64px;height:64px;border-radius:18px;background:var(--sky-soft);color:var(--blue);display:grid;place-items:center}
+.kit .k-ico svg{width:34px;height:34px}
+.kit h3{font-size:21px}
+.kit p{color:color-mix(in srgb,var(--ink) 78%,var(--brown));font-size:15.5px;max-width:58ch}
+.kit .price{margin:0;box-shadow:none;background:var(--cream);padding:14px 18px;justify-self:start}
+.kit .price .amt{font-size:28px}
+
+.slogan{margin-top:64px;text-align:center;display:grid;gap:10px;justify-items:center}
+.slogan p{font:700 clamp(24px,4vw,38px)/1.2 var(--f-display);letter-spacing:-.02em;max-width:24ch;text-wrap:balance;color:var(--ink)}
+.slogan p strong{color:var(--blue)}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:780px}
+.faq details{background:var(--white);border-radius:var(--r-md);box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font:700 16.5px/1.35 var(--f-display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{padding:0 20px 20px;color:color-mix(in srgb,var(--ink) 80%,var(--brown));font-size:15.5px}
+
+/* ---------- Formulario ---------- */
+.join{background:var(--blue);color:var(--white)}
+.join .split{align-items:start}
+.join h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.025em}
+.join .lead{color:color-mix(in srgb,var(--white) 85%,var(--sky));margin-top:14px}
+.perks{display:grid;gap:10px;margin-top:24px}
+.perks li{display:flex;gap:10px;align-items:center;color:color-mix(in srgb,var(--white) 90%,var(--sky))}
+.perks svg{color:var(--sky)}
+form{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:26px 22px;display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+label{font:600 14px/1.3 var(--f-body);display:grid;gap:7px}
+label small{font-weight:400;color:var(--brown)}
+input[type=text],input[type=tel],input[type=number]{width:100%;font:16px var(--f-body);color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px}
+input:focus{outline:none;border-color:var(--blue);background:var(--white)}
+input[aria-invalid=true]{border-color:var(--orange)}
+.unit{position:relative}
+.unit input{padding-right:46px}
+.unit span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:500 14px var(--f-mono);color:var(--brown)}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;color:color-mix(in srgb,var(--ink) 80%,var(--brown))}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+.err{font-size:13.5px;color:var(--orange-deep);min-height:1em}
+form .cta{width:100%}
+.done{display:grid;gap:12px;justify-items:center;text-align:center;padding:24px 8px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.done h3{font-size:24px;color:var(--blue)}
+
+/* ---------- Footer ---------- */
+footer{background:var(--cream-deep);padding-block:44px}
+footer .wrap{display:grid;gap:22px}
+footer .logo{width:130px}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:color-mix(in srgb,var(--ink) 75%,var(--brown))}
+footer button.link{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer}
+dialog{border:0;border-radius:var(--r-lg);padding:0;max-width:min(560px,calc(100% - 32px));color:var(--ink);background:var(--white);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(30,41,59,.5)}
+dialog .in{padding:26px 24px;display:grid;gap:12px;font-size:15px}
+dialog h3{font-size:22px;color:var(--blue)}
+dialog .close{justify-self:end;background:var(--blue);color:var(--white);border:0;border-radius:999px;padding:10px 18px;font:600 14px var(--f-display);cursor:pointer}
+
+/* ---------- Animación sutil ---------- */
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.js .reveal.pre{opacity:.001;transform:translateY(22px)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.card,.cta{transition:none}
+  .js .reveal.pre{opacity:1;transform:none}
+}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (min-width:640px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .save-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kit{grid-template-columns:auto 1fr auto;padding:28px 30px}
+  .save{padding:40px}
+}
+@media (min-width:920px){
+  .band{padding-block:96px}
+  .hero{padding-block:56px 96px}
+  .hero .wrap{grid-template-columns:1fr 1.08fr;gap:56px}
+  .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .step{grid-template-columns:1fr;gap:18px;padding:28px}
+  .split{grid-template-columns:1.1fr .9fr;gap:64px}
+  .split.rev > :first-child{order:2}
+  .join .split{grid-template-columns:1fr 1fr}
+  form{padding:32px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12l1.5-1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 7V4h8v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 14v2a5 5 0 0 0 10 0v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="12" r="2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 5-2.4M15.5 10.9A10 10 0 0 1 19 12.5M8.5 16a5 5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".14"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7.5 9.5l7-7M9.5 7.5 16.5 14.5M7.5 9.5a2.5 2.5 0 1 1-3.5-3.5 2.5 2.5 0 1 1 3.5-3.5M16.5 14.5a2.5 2.5 0 1 1 3.5 3.5 2.5 2.5 0 1 1-3.5 3.5M14.5 16.5l-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="translate(0 -2) scale(.95)"/></symbol>
+  <symbol id="i-joint" viewBox="0 0 24 24"><path d="M5 4c2 2 3 4 3 7M19 4c-2 2-3 4-3 7M8 11c0 2 1.8 3 4 3s4-1 4-3M8 20c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 12h3l1.5-2.5 2 5 1.5-2.5H18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v6M9 14h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="14" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clinic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v7M8.5 13.5h7M9 6V3h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 8l4 4 3-2 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 0 1-13.7 5.6L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-harness" viewBox="0 0 24 24"><path d="M12 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="9" y="6" width="6" height="4" rx="1.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10v2M5 13c2-1 4.5-1.5 7-1.5S17 12 19 13l-1 6c-2 1-4 1.5-6 1.5S8 20 6 19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<!-- ============ 1. Encabezado ============ -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Wooffi, inicio">
+      <!-- LOGO: cambia img/logo-icono.png por tu logo si lo actualizas -->
+      <img src="/assignments/img_general/img_logo/logo-wooffi.png" alt="" width="42" height="38">
+      <span>Wooffi</span>
+    </a>
+    <a class="cta sm" href="#lista" data-cta="encabezado">Quiero ser de los primeros</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ============ 2. Hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy reveal">
+      <span class="tag"><i></i>Comedero inteligente para perros con sobrepeso o desnutrición</span>
+      <h1>Calidad de vida para tu <em>compañero de vida</em></h1>
+      <p class="lead">Wooffi sirve y pesa la porción exacta que tu perro necesita para llegar a su peso ideal. Simple y sin pasos complicados.</p>
+      <a class="cta" href="#lista" data-cta="hero">Quiero ser de los primeros</a>
+      <p class="cta-note">Sin costo ni compromiso. Primeras unidades en Puebla.</p>
+    </div>
+    <div class="hero-media reveal">
+      <div class="render">
+        <img src="img/render-comedero.jpg" alt="Comedero Wooffi de acero inoxidable con un perro comiendo su porción" width="1600" height="893" fetchpriority="high">
+      </div>
+      <div class="portion" aria-label="Ejemplo: porción de hoy 142 gramos">
+        <small>Porción de hoy</small>
+        <b><span class="count" data-to="142">142</span> <span class="u">g</span></b>
+      </div>
+      <div class="phone"><img src="img/app-inicio.jpg" alt="Pantalla de inicio de la app Wooffi con horarios y nivel de croquetas" width="390" height="844" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. El problema ============ -->
+<section class="problem band">
+  <div class="wrap">
+    <p class="eyebrow">El problema</p>
+    <h2 style="margin-top:10px">Más de un tercio de los perros en México tiene sobrepeso. Y casi todos comen a ojo.</h2>
+    <div class="stats">
+      <div class="stat reveal"><b class="mono">35–42%</b><p>de los perros en México vive con sobrepeso u obesidad.</p></div>
+      <div class="stat reveal"><b class="mono">2–3 años</b><p>menos de vida puede costarle a un perro el exceso de peso.</p></div>
+      <div class="stat reveal"><b class="mono">1 taza ≠ 1 dieta</b><p>Una taza no mide gramos, y la porción correcta cambia cada vez que baja de peso.</p></div>
+    </div>
+    <p class="source">Fuente: investigación de mercado de Wooffi (2026) con datos de estudios de obesidad canina en México.</p>
+  </div>
+</section>
+
+<!-- ============ 4. Beneficios ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Por qué Wooffi</p>
+      <h2>Todo lo que necesita su dieta, servido solo</h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal"><div class="badge"><svg class="ico"><use href="#i-scale"/></svg></div><h3>La porción exacta, todos los días</h3><p>El comedero pesa mientras sirve y se detiene solo, con una precisión de 3 a 5 gramos.</p></article>
+      <article class="card reveal"><div class="badge"><svg class="ico"><use href="#i-spark"/></svg></div><h3>Una dieta que se ajusta sola</h3><p>Registras el peso de tu perro y la app recalcula su porción según su peso actual, su meta y las croquetas que ya come.</p></article>
+      <article class="card reveal"><div class="badge"><svg class="ico"><use href="#i-steth"/></svg></div><h3>La indicación del veterinario se cumple</h3><p>Tu veterinario valida la meta y Wooffi la sirve a la hora programada, aunque no estés en casa.</p></article>
+      <article class="card reveal"><div class="badge"><svg class="ico"><use href="#i-wifi-off"/></svg></div><h3>Funciona aunque se vaya el internet</h3><p>Sirve la última porción guardada y sus luces te avisan si algo falla o si se acaban las croquetas.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. Cómo funciona ============ -->
+<section class="steps-band band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Tres pasos y listo</h2>
+    </div>
+    <ol class="steps" style="padding:0;margin:0;list-style:none">
+      <li class="step reveal"><span class="n">1</span><div><h3>Pesa a tu perro</h3><p>En casa con el kit de arnés y báscula, o en tu veterinario. Regístralo en la app junto con las croquetas que ya come.</p></div></li>
+      <li class="step reveal"><span class="n">2</span><div><h3>La app calcula su porción</h3><p>Según su peso actual, su meta y lo que indique tu veterinario.</p></div></li>
+      <li class="step reveal"><span class="n">3</span><div><h3>Wooffi la sirve y la pesa</h3><p>A la hora que elijas, gramo a gramo, y se detiene solo.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 6. El comedero (incluye Plan Básico) ============ -->
+<section class="band" id="comedero">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow">El comedero</p>
+      <h2 style="font-size:clamp(28px,4.4vw,40px);color:var(--blue);margin-top:10px">Un comedero que sí sabe cuánto sirve</h2>
+      <p class="lead" style="margin-top:14px">Wooffi trae incluido el Plan Básico de la app. Con él funciona como un dispensador automático que, además, pesa cada porción.</p>
+      <ul class="list">
+        <li><svg class="ico"><use href="#i-check"/></svg><span>Programa los horarios y los gramos de cada comida.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span>Sirve una porción extra desde el celular cuando quieras.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span>Ve cuántas croquetas quedan en el contenedor.</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span>Recibe un aviso si se atora o se vacía.</span></li>
+      </ul>
+      <div class="price">
+        <!-- PRECIO DEL COMEDERO: cámbialo solo aquí -->
+        <span class="amt">$3,290</span><span class="per">MXN · pago único</span>
+        <p>Incluye el comedero y el Plan Básico de la app. Precio de lanzamiento estimado.</p>
+      </div>
+    </div>
+    <div class="shot reveal"><img src="img/app-inicio.jpg" alt="App Wooffi, Plan Básico: nivel de croquetas, horarios y dispensación manual" width="390" height="844" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ============ 7. Nutrición Pro ============ -->
+<section class="pro band" id="pro">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pill-pro">Wooffi Pro</span>
+      <h2>Nutrición Pro: tu nutriólogo canino en el celular</h2>
+      <p class="lead">Cuidar lo que come tu perro es lo que más alarga y mejora su vida. Wooffi Pro convierte esa indicación en gramos exactos, todos los días.</p>
+    </div>
+
+    <div class="why">
+      <div class="reveal"><svg><use href="#i-joint"/></svg><b>Articulaciones sanas</b><span>Menos peso sobre cadera y rodillas, menos dolor al caminar.</span></div>
+      <div class="reveal"><svg><use href="#i-heart"/></svg><b>Corazón más fuerte</b><span>El sobrepeso fuerza al corazón y a la respiración.</span></div>
+      <div class="reveal"><svg><use href="#i-drop"/></svg><b>Menos riesgo de diabetes</b><span>Una porción constante evita picos de azúcar.</span></div>
+      <div class="reveal"><svg><use href="#i-hourglass"/></svg><b>Más años juntos</b><span>Un peso sano puede sumar años de vida a tu perro.</span></div>
+    </div>
+
+    <div class="split rev">
+      <div class="reveal">
+        <h3 style="font-size:clamp(22px,3.2vw,28px)">Qué incluye</h3>
+        <ul class="list">
+          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Gramos diarios exactos</b> para llegar a su peso ideal, calculados con las croquetas que tu perro ya come.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Funciona en los dos sentidos:</b> para bajar de peso o para recuperarlo si está desnutrido.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Recordatorios de pesaje</b> para reajustar la porción conforme avanza.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Plan anti-rebote:</b> al llegar a la meta, la porción sube poco a poco durante 12 semanas para que no recupere el peso perdido.</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span><b>Código para tu veterinario</b>, para que registre su diagnóstico sin crear una cuenta.</span></li>
+        </ul>
+        <div class="price">
+          <!-- PRECIO DE WOOFFI PRO: cámbialo solo aquí -->
+          <span class="amt">$149</span><span class="per">MXN al mes</span>
+          <p>Suscripción opcional. Puedes activarla o cancelarla desde la app.</p>
+        </div>
+      </div>
+      <div class="shot reveal"><img src="img/app-pro.jpg" alt="App Wooffi, Nutrición Pro: próximo pesaje y plan de mantenimiento anti-rebote" width="390" height="844" loading="lazy"></div>
+    </div>
+
+    <div class="save reveal">
+      <div>
+        <p class="eyebrow">Lo que te ahorras</p>
+        <h3 style="margin-top:8px">Prevenir cuesta mucho menos que curar</h3>
+      </div>
+      <div class="save-grid">
+        <div class="save-item"><svg class="ico"><use href="#i-bag"/></svg><div><b>Alimento especial de control de peso</b><span>Dietas de prescripción de <span class="mono">$500–1,200</span> al mes.</span></div></div>
+        <div class="save-item"><svg class="ico"><use href="#i-clinic"/></svg><div><b>Consultas veterinarias repetidas</b><span>De <span class="mono">$300–800</span> cada una por problemas ligados al peso.</span></div></div>
+        <div class="save-item"><svg class="ico"><use href="#i-flask"/></svg><div><b>Estudios y operaciones</b><span>Tratamientos por diabetes, cadera o corazón que pueden superar <span class="mono">$50,000</span>.</span></div></div>
+        <div class="save-item"><svg class="ico"><use href="#i-chart"/></svg><div><b>Nutriólogo canino</b><span>Wooffi Pro hace el cálculo y el ajuste que harías en consultas de seguimiento.</span></div></div>
+      </div>
+      <p class="source">Costos de referencia en México, de la investigación de mercado de Wooffi (2026).</p>
+    </div>
+
+    <div class="kit reveal">
+      <div class="k-ico"><svg><use href="#i-harness"/></svg></div>
+      <div>
+        <p class="eyebrow">Complemento</p>
+        <h3 style="margin-top:6px">Kit de arnés y báscula portátil</h3>
+        <p style="margin-top:6px">Un arnés ajustable y una báscula de gancho, como la de las maletas. Le pones el arnés, enganchas la báscula, lo levantas un momento y listo: ya sabes su peso.</p>
+        <img src="/assignments/img_general/img_rendesyapp/pechera-bascula.png" alt="Pechera y báscula portátil" style="width: 100%; height: auto;">
+      </div>
+      <div class="price">
+        <!-- PRECIO DEL KIT: cámbialo solo aquí -->
+        <span class="amt">$300</span><span class="per">MXN</span>
+      </div>
+    </div>
+
+    <div class="slogan reveal">
+      <img src="/assignments/img_general/img_logo/logo-wooffi.png" alt="" width="72" height="65" style="width:72px">
+      <p>No es solo una aplicación, es <strong>calidad de vida para tu compañero de vida.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. Preguntas frecuentes ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que nos preguntan</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>¿Tengo que cambiar las croquetas de mi perro?</summary><p>No. Registras en la app las croquetas que ya come y Wooffi calcula cuántos gramos de esas mismas le tocan.</p></details>
+      <details class="reveal"><summary>¿Qué pasa si se va el internet?</summary><p>El comedero guarda sus horarios y sigue sirviendo la última porción calculada. Cuando vuelve la conexión, se sincroniza solo con la app.</p></details>
+      <details class="reveal"><summary>¿La app reemplaza a mi veterinario?</summary><p>No. Tu veterinario valida la meta de peso con un código temporal desde la app, y Wooffi se encarga de cumplirla todos los días.</p></details>
+      <details class="reveal"><summary>¿Cómo sé cuándo rellenar el contenedor?</summary><p>La app te muestra cuántas croquetas quedan y te avisa cuando se están acabando. El comedero también cambia de luz.</p></details>
+      <details class="reveal"><summary>¿Qué diferencia hay entre el Plan Básico y Wooffi Pro?</summary><p>Con el Plan Básico tú decides los horarios y los gramos. Con Wooffi Pro la app calcula la porción ideal, te recuerda pesarlo, la ajusta conforme avanza y evita el efecto rebote.</p></details>
+      <details class="reveal"><summary>¿Cuándo sale y dónde?</summary><p>Empezamos con un piloto de 20 familias en Puebla. Si te unes a la lista, te avisamos por WhatsApp antes que a nadie.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. Lista de espera ============ -->
+<section class="join band" id="lista">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow" style="color:color-mix(in srgb,var(--sky) 60%,var(--white))">Lista de espera</p>
+      <h2 style="margin-top:10px">Sé de las primeras 20 familias</h2>
+      <p class="lead">Déjanos tus datos y te escribimos por WhatsApp cuando abramos el piloto en Puebla.</p>
+      <ul class="perks">
+        <li><svg class="ico"><use href="#i-calendar"/></svg>Acceso antes que nadie</li>
+        <li><svg class="ico"><use href="#i-pin"/></svg>Instalación y acompañamiento en Puebla</li>
+        <li><svg class="ico"><use href="#i-bell"/></svg>Sin costo ni compromiso de compra</li>
+      </ul>
+    </div>
+
+    <form id="waitlist" class="reveal" novalidate>
+      <div id="form-fields" style="display:grid;gap:16px">
+        <label for="f-nombre">Tu nombre
+          <input type="text" id="f-nombre" name="nombre" autocomplete="name" required placeholder="Ej. Ana López">
+        </label>
+        <label for="f-tel">Teléfono (WhatsApp)
+          <input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" required placeholder="Ej. 222 123 4567">
+        </label>
+        <label for="f-peso">Peso actual de tu perro <small>(aproximado está bien)</small>
+          <span class="unit"><input type="number" id="f-peso" name="peso" inputmode="decimal" min="0.5" max="100" step="0.1" required placeholder="Ej. 16.4"><span>kg</span></span>
+        </label>
+        <label class="check" for="f-priv"><input type="checkbox" id="f-priv" name="privacidad" required><span>Acepto el <button type="button" class="link open-priv" style="background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer">aviso de privacidad</button> y que me contacten por WhatsApp.</span></label>
+        <p class="err" id="f-err" role="alert"></p>
+        <button class="cta" type="submit" data-cta="formulario">Quiero ser de los primeros</button>
+      </div>
+      <div class="done" id="form-done" hidden>
+        <div class="ok"><svg class="ico" style="width:34px;height:34px"><use href="#i-check"/></svg></div>
+        <h3>¡Listo, ya estás en la lista!</h3>
+        <p>Te escribiremos por WhatsApp cuando abramos el piloto.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 10. Footer ============ -->
+<footer>
+  <div class="wrap">
+    <img class="logo" src="img/logo-wooffi.png" alt="Wooffi, calidad de vida para tu compañero de vida" width="130" height="155">
+    <div class="row">
+      <span>Hecho en Puebla, México</span>
+      <button type="button" class="link open-priv">Aviso de privacidad</button>
+      <span>© 2026 Wooffi</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="privacidad" aria-labelledby="priv-title">
+  <div class="in">
+    <h3 id="priv-title">Aviso de privacidad</h3>
+    <p>Wooffi, proyecto con sede en Puebla, México, usa tu nombre, tu teléfono y el peso de tu perro solo para avisarte por WhatsApp sobre el piloto y la venta del comedero.</p>
+    <p>No compartimos tus datos con terceros ni los usamos para otros fines. Puedes pedir que los borremos en cualquier momento escribiéndonos por el mismo medio por el que te contactemos.</p>
+    <button type="button" class="close" id="priv-close">Entendido</button>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN DEL FORMULARIO (Google Forms)
+   1. Crea un Google Form con 3 preguntas de respuesta corta:
+      Nombre, Teléfono, Peso del perro (kg).
+   2. Menú ⋮ > "Obtener enlace prellenado", escribe algo en cada campo y copia el enlace.
+      Ahí verás tres claves tipo entry.123456789: pégalas abajo.
+   3. FORM_ID es lo que va entre /d/e/ y /viewform en el enlace del formulario.
+   Mientras FORM_ID esté vacío, la página funciona igual pero no guarda nada.
+   ===================================================== */
+const CONFIG = {
+  FORM_ID: "",                       // ej. "1FAIpQLSc...."
+  ENTRY_NOMBRE: "entry.0000000000",
+  ENTRY_TELEFONO: "entry.0000000000",
+  ENTRY_PESO: "entry.0000000000"
+};
+
+document.documentElement.classList.add('js');
+
+/* Encabezado con línea al hacer scroll */
+const top_ = document.getElementById('top');
+const onScroll = () => top_.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* Aparición suave: solo se oculta lo que está debajo de la pantalla al cargar */
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('pre'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.classList.add('pre');
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    }
+  });
+}
+
+/* Contador de gramos en el hero */
+const count = document.querySelector('.count');
+if (count && !reduce) {
+  const to = +count.dataset.to, t0 = performance.now(), dur = 1400;
+  count.textContent = '0';
+  const tick = (t) => {
+    const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 3);
+    count.textContent = Math.round(to * eased);
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  setTimeout(() => requestAnimationFrame(tick), 500);
+}
+
+/* Aviso de privacidad */
+const dlg = document.getElementById('privacidad');
+document.querySelectorAll('.open-priv').forEach((b) => b.addEventListener('click', (e) => {
+  e.preventDefault();
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}));
+document.getElementById('priv-close').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
+
+/* Envío del formulario */
+const form = document.getElementById('waitlist');
+const err = document.getElementById('f-err');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const nombre = form.nombre.value.trim();
+  const tel = form.telefono.value.replace(/[^\d+]/g, '');
+  const peso = parseFloat(String(form.peso.value).replace(',', '.'));
+  [form.nombre, form.telefono, form.peso].forEach((i) => i.removeAttribute('aria-invalid'));
+
+  let msg = '';
+  if (!nombre) { msg = 'Escribe tu nombre.'; form.nombre.setAttribute('aria-invalid', 'true'); }
+  else if (tel.replace(/\D/g, '').length < 10) { msg = 'Escribe un teléfono de 10 dígitos.'; form.telefono.setAttribute('aria-invalid', 'true'); }
+  else if (!(peso >= 0.5 && peso <= 100)) { msg = 'Escribe el peso de tu perro en kg, por ejemplo 16.4.'; form.peso.setAttribute('aria-invalid', 'true'); }
+  else if (!form.privacidad.checked) { msg = 'Para continuar, acepta el aviso de privacidad.'; }
+  err.textContent = msg;
+  if (msg) return;
+
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  if (CONFIG.FORM_ID) {
+    const body = new URLSearchParams();
+    body.append(CONFIG.ENTRY_NOMBRE, nombre);
+    body.append(CONFIG.ENTRY_TELEFONO, tel);
+    body.append(CONFIG.ENTRY_PESO, String(peso));
+    try {
+      await fetch(`https://docs.google.com/forms/d/e/${CONFIG.FORM_ID}/formResponse`, { method: 'POST', mode: 'no-cors', body });
+    } catch (_) {
+      btn.disabled = false; btn.textContent = 'Quiero ser de los primeros';
+      err.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.';
+      return;
+    }
+  } else {
+    console.info('[Wooffi] Formulario sin conectar: llena CONFIG.FORM_ID para guardar los registros.', { nombre, tel, peso });
+  }
+  document.getElementById('form-fields').hidden = true;
+  document.getElementById('form-done').hidden = false;
+});
+</script>
+</body>
+</html>
